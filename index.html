@@ -1,0 +1,3877 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>보듬 (bodeum) - 온 가족 열체크 &amp; 투약 관리</title>
+    <meta name="description" content="온 가족 열체크, 해열제 교차복용 타이머 및 정기 투약 관리 홈 케어 앱 보듬(bodeum)">
+    <meta name="application-name" content="보듬">
+    <meta name="theme-color" content="#FAF5EE" id="meta-theme-color">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" id="meta-apple-status-bar">
+    <meta name="apple-mobile-web-app-title" content="보듬">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FAF5EE'/%3E%3Cpath d='M18 17 Q32 10 46 17' fill='none' stroke='%23F17854' stroke-width='5.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='35' r='12' fill='none' stroke='%233D322C' stroke-width='7'/%3E%3Cpath d='M21 53 Q32 58 43 53' fill='none' stroke='%23F17854' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" id="apple-touch-icon-link" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23FAF5EE'/%3E%3Cpath d='M50 48 Q90 28 130 48' fill='none' stroke='%23F17854' stroke-width='15' stroke-linecap='round'/%3E%3Ccircle cx='90' cy='98' r='34' fill='none' stroke='%233D322C' stroke-width='19'/%3E%3Cpath d='M58 148 Q90 162 122 148' fill='none' stroke='%23F17854' stroke-width='14' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="manifest" id="pwa-manifest-link" href="data:application/manifest+json,%7B%22name%22%3A%22%EB%B3%B4%EB%93%AC%20(bodeum)%22%2C%22short_name%22%3A%22%EB%B3%B4%EB%93%AC%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FAF5EE%22%2C%22theme_color%22%3A%22%23FAF5EE%22%2C%22orientation%22%3A%22portrait%22%7D">
+    <style>
+        /* ============================================================
+           1. Warm Pastel Family Care 디자인 토큰 (라이트 / 웜 다크 모드)
+           ============================================================ */
+        :root {
+            --bg-body: #F3ECE2;
+            --bg-app: #FAF5EE;
+            --bg-card: #FFFFFF;
+            --bg-surface: #F5EEE5;
+            --bg-surface-hover: #ECE3D7;
+            --border-color: #EFE5D8;
+            --border-strong: #DFD1C0;
+
+            --text-primary: #3A2D28;
+            --text-secondary: #7A6B63;
+            --text-muted: #9E8E85;
+
+            --logo-ink: #3D322C;
+            --logo-accent: #F17854;
+
+            --coral: #F17854;
+            --coral-hover: #E56640;
+            --peach-bg: #FCE8DF;
+            --peach-border: #F8CBB8;
+
+            --sage: #8DB59F;
+            --sage-dark: #5F8C74;
+            --sage-bg: #EBF4EE;
+            --sage-border: #C5DFCF;
+
+            --danger: #E05252;
+            --danger-bg: #FDECEC;
+            --danger-border: #F8C2C2;
+
+            /* 5단계 체온 등급 컬러 (라이트 모드) */
+            --temp-hypo: #4A85C5;
+            --temp-hypo-bg: #EBF3FC;
+            --temp-hypo-border: #BDD7F5;
+
+            --temp-normal: #5F8C74;
+            --temp-normal-bg: #EBF4EE;
+            --temp-normal-border: #C5DFCF;
+
+            --temp-mild: #D98A2B;
+            --temp-mild-bg: #FDF4E4;
+            --temp-mild-border: #F5D8A8;
+
+            --temp-fever: #F17854;
+            --temp-fever-bg: #FCE8DF;
+            --temp-fever-border: #F8CBB8;
+
+            --temp-high: #D94B4B;
+            --temp-high-bg: #FDEBEB;
+            --temp-high-border: #F5BABA;
+
+            --shadow-card: 0 6px 22px rgba(92, 65, 48, 0.06);
+            --shadow-float: 0 10px 28px rgba(92, 65, 48, 0.14);
+            --shadow-btn: 0 4px 12px rgba(241, 120, 84, 0.25);
+
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 9999px;
+        }
+
+        html.dark {
+            --bg-body: #18120F;
+            --bg-app: #1C1917;
+            --bg-card: #292524;
+            --bg-surface: #382C27;
+            --bg-surface-hover: #463832;
+            --border-color: #4A3B34;
+            --border-strong: #5E4C43;
+
+            --text-primary: #F5F0EB;
+            --text-secondary: #BFAEA4;
+            --text-muted: #8E7D73;
+
+            --logo-ink: #F5F0EB;
+            --logo-accent: #F48C6B;
+
+            --coral: #E87A5A;
+            --coral-hover: #F08A6C;
+            --peach-bg: rgba(232, 122, 90, 0.16);
+            --peach-border: rgba(232, 122, 90, 0.38);
+
+            --sage: #7CA38E;
+            --sage-dark: #9BC2AC;
+            --sage-bg: rgba(124, 163, 142, 0.16);
+            --sage-border: rgba(124, 163, 142, 0.36);
+
+            --danger: #F06D6D;
+            --danger-bg: rgba(240, 109, 109, 0.16);
+            --danger-border: rgba(240, 109, 109, 0.38);
+
+            /* 5단계 체온 등급 컬러 (웜 다크 모드) */
+            --temp-hypo: #7EB3EC;
+            --temp-hypo-bg: rgba(126, 179, 236, 0.16);
+            --temp-hypo-border: rgba(126, 179, 236, 0.38);
+
+            --temp-normal: #8DC2A4;
+            --temp-normal-bg: rgba(141, 194, 164, 0.16);
+            --temp-normal-border: rgba(141, 194, 164, 0.38);
+
+            --temp-mild: #F0B45A;
+            --temp-mild-bg: rgba(240, 180, 90, 0.16);
+            --temp-mild-border: rgba(240, 180, 90, 0.38);
+
+            --temp-fever: #E87A5A;
+            --temp-fever-bg: rgba(232, 122, 90, 0.18);
+            --temp-fever-border: rgba(232, 122, 90, 0.42);
+
+            --temp-high: #F26B6B;
+            --temp-high-bg: rgba(242, 107, 107, 0.18);
+            --temp-high-border: rgba(242, 107, 107, 0.42);
+
+            --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.28);
+            --shadow-float: 0 12px 30px rgba(0, 0, 0, 0.45);
+            --shadow-btn: 0 4px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        /* ============================================================
+           2. 기본 리셋 및 앱 셸 레이아웃
+           ============================================================ */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", Roboto, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.45;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        button, input, textarea, select {
+            font-family: inherit;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            padding: 0;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            min-height: 100dvh;
+            margin: 0 auto;
+            background-color: var(--bg-app);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: var(--shadow-float);
+        }
+
+        /* ============================================================
+           3. 상단 헤더, 원형 프로필 아바타, 필 세그먼트 탭
+           ============================================================ */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background-color: var(--bg-app);
+            padding: max(16px, env(safe-area-inset-top)) 18px 12px;
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .app-title {
+            margin: 0;
+            font-size: 23px;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+            line-height: 1.1;
+        }
+
+        .brand-logo-wrap {
+            display: inline-flex;
+            align-items: center;
+            line-height: 1;
+        }
+
+        .brand-wordmark-svg {
+            height: 28px;
+            width: auto;
+            display: block;
+            overflow: visible;
+        }
+
+        .util-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .util-icon-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            box-shadow: 0 2px 6px rgba(92, 65, 48, 0.05);
+            transition: background-color 0.15s;
+        }
+
+        .util-icon-btn:hover {
+            background-color: var(--bg-surface);
+        }
+
+        /* 필(Pill) 세그먼트 탭 바 */
+        .pill-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background-color: var(--sage-bg);
+            border: 1px solid var(--sage-border);
+            border-radius: var(--radius-full);
+            padding: 4px;
+            gap: 4px;
+        }
+
+        .pill-tab-btn {
+            height: 38px;
+            border-radius: var(--radius-full);
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .pill-tab-btn.active-fever {
+            background-color: var(--coral);
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(241, 120, 84, 0.3);
+        }
+
+        .pill-tab-btn.active-regular {
+            background-color: var(--sage);
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(141, 181, 159, 0.3);
+        }
+
+        .pending-badge {
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: var(--radius-full);
+            background-color: var(--danger);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ============================================================
+           4. 메인 콘텐츠 & 카드 공통
+           ============================================================ */
+        .app-main {
+            flex: 1;
+            padding: 6px 18px calc(110px + env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .card-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .card-sub {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .empty-box {
+            text-align: center;
+            padding: 24px 14px;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-surface);
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* 인앱 알람 배너 */
+        .inapp-alarm {
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, var(--coral), #E06240);
+            color: #ffffff;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: var(--shadow-float);
+        }
+
+        /* ============================================================
+           5. 히어로 체온 카드 + 친절한 대처 가이드
+           ============================================================ */
+        .hero-temp-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero-temp-num {
+            font-size: 40px;
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.05;
+        }
+
+        .grade-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px 13px;
+            border-radius: var(--radius-full);
+            font-size: 13px;
+            font-weight: 800;
+            border: 1px solid transparent;
+        }
+
+        .grade-badge.mini {
+            padding: 2px 8px;
+            font-size: 11px;
+        }
+
+        .badge-hypo   { background-color: var(--temp-hypo-bg);   color: var(--temp-hypo);   border-color: var(--temp-hypo-border); }
+        .badge-normal { background-color: var(--temp-normal-bg); color: var(--temp-normal); border-color: var(--temp-normal-border); }
+        .badge-mild   { background-color: var(--temp-mild-bg);   color: var(--temp-mild);   border-color: var(--temp-mild-border); }
+        .badge-fever  { background-color: var(--coral);          color: #ffffff;            border-color: var(--coral); }
+        .badge-high   { background-color: var(--temp-high);      color: #ffffff;            border-color: var(--temp-high); }
+
+        .hero-headline {
+            margin: 10px 0 0;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .care-tips-box {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .care-tips-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .care-tips-list li {
+            position: relative;
+            padding-left: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        .care-tips-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--coral);
+            font-weight: 900;
+        }
+
+        .care-disclaimer {
+            margin: 10px 0 0;
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .hero-time-meta {
+            margin-top: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* ============================================================
+           6. 정돈된 해열제 교차 복용 카드
+           ============================================================ */
+        .cross-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .cross-left {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .cross-sub {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .cross-timer {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-primary);
+            line-height: 1.15;
+        }
+
+        .cross-timer.ready {
+            font-size: 20px;
+            color: var(--sage-dark);
+        }
+
+        .cross-ring-wrap {
+            width: 68px;
+            height: 68px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cross-divider {
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 16px 0 14px;
+        }
+
+        .cross-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .cross-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .cross-line-name {
+            font-weight: 800;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+        .cross-line-status {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-align: right;
+        }
+
+        .cross-line-status.ready {
+            color: var(--sage-dark);
+            font-weight: 800;
+        }
+
+        .cross-note {
+            margin: 12px 0 0;
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* ============================================================
+           7. 오늘의 체온 변화 차트
+           ============================================================ */
+        .chart-svg-wrap {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .chart-tooltip {
+            margin-top: 10px;
+            padding: 9px 12px;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-surface);
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        /* ============================================================
+           8. 타임라인 & 좌->우 스와이프 삭제
+           ============================================================ */
+        .timeline-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .swipe-wrap {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-md);
+            max-height: 140px;
+            transition: max-height 0.25s ease, opacity 0.22s ease, margin 0.25s ease;
+        }
+
+        .swipe-wrap.collapsing {
+            max-height: 0 !important;
+            opacity: 0 !important;
+            margin: 0 !important;
+        }
+
+        .swipe-del-btn {
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 84px;
+            background-color: var(--danger);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            font-size: 12px;
+            font-weight: 800;
+            border-radius: var(--radius-md) 0 0 var(--radius-md);
+        }
+
+        .swipe-row {
+            position: relative;
+            z-index: 2;
+            background-color: var(--bg-card);
+            padding: 9px 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            touch-action: pan-y;
+            user-select: none;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            border-radius: var(--radius-md);
+        }
+
+        .swipe-row.dragging {
+            transition: none;
+        }
+
+        .tl-time {
+            width: 44px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+            flex-shrink: 0;
+        }
+
+        .tl-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .tl-body {
+            flex: 1;
+            min-width: 0;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .tl-med-pill {
+            display: inline-block;
+            background-color: var(--peach-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--peach-border);
+            padding: 4px 11px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .tl-sub {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* ============================================================
+           9. 정기 약·주사 탭 스타일
+           ============================================================ */
+        .member-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .member-chips {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .member-chips::-webkit-scrollbar { display: none; }
+
+        .member-chip {
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 700;
+            background-color: var(--bg-surface);
+            color: var(--text-secondary);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .member-chip.active {
+            background-color: var(--coral);
+            color: #ffffff;
+        }
+
+        .alarm-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .switch-btn {
+            width: 44px;
+            height: 24px;
+            border-radius: var(--radius-full);
+            background-color: var(--border-strong);
+            position: relative;
+            transition: background-color 0.2s;
+            flex-shrink: 0;
+        }
+
+        .switch-btn.on {
+            background-color: var(--sage);
+        }
+
+        .switch-knob {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            transition: transform 0.2s;
+        }
+
+        .switch-btn.on .switch-knob {
+            transform: translateX(20px);
+        }
+
+        .reg-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 15px 16px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .reg-card.overdue {
+            background-color: var(--temp-mild-bg);
+            border-color: var(--temp-mild-border);
+        }
+
+        .reg-card.taken {
+            background-color: var(--sage-bg);
+            border-color: var(--sage-border);
+        }
+
+        .reg-check-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            border: 2px solid var(--border-strong);
+            background-color: var(--bg-card);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .reg-check-btn.checked {
+            background-color: var(--sage);
+            border-color: var(--sage);
+            color: #ffffff;
+        }
+
+        .cc-area {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .cc-btn {
+            padding: 6px 12px;
+            border-radius: var(--radius-full);
+            font-size: 11px;
+            font-weight: 800;
+            background-color: var(--peach-bg);
+            border: 1px solid var(--peach-border);
+            color: var(--coral);
+        }
+
+        .cc-btn.done {
+            background-color: var(--coral);
+            border-color: var(--coral);
+            color: #ffffff;
+        }
+
+        .mini-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            font-size: 11px;
+            font-weight: 700;
+            background-color: var(--bg-surface);
+            color: var(--text-secondary);
+        }
+
+        .weekday-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        /* ============================================================
+           10. 하단 플로팅 액션 독
+           ============================================================ */
+        .bottom-dock-wrap {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            z-index: 35;
+            padding: 12px 18px max(18px, env(safe-area-inset-bottom));
+            background: linear-gradient(to top, var(--bg-app) 74%, rgba(250, 245, 238, 0));
+            pointer-events: none;
+        }
+
+        html.dark .bottom-dock-wrap {
+            background: linear-gradient(to top, var(--bg-app) 74%, rgba(28, 25, 23, 0));
+        }
+
+        .bottom-dock {
+            pointer-events: auto;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            padding: 8px;
+            box-shadow: var(--shadow-float);
+        }
+
+        .dock-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .dock-btn {
+            height: 48px;
+            border-radius: var(--radius-full);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            width: 100%;
+        }
+
+        .dock-btn.coral {
+            background-color: var(--coral);
+            box-shadow: var(--shadow-btn);
+        }
+
+        .dock-btn.sage {
+            background-color: var(--sage);
+            box-shadow: 0 4px 12px rgba(141, 181, 159, 0.28);
+        }
+
+        /* ============================================================
+           11. 모달 / 바텀시트 & 폼 컨트롤
+           ============================================================ */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background-color: rgba(34, 26, 23, 0.56);
+            backdrop-filter: blur(2px);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        @media (min-width: 520px) {
+            .modal-backdrop {
+                align-items: center;
+                padding: 16px;
+            }
+        }
+
+        .modal-sheet {
+            width: 100%;
+            max-width: 480px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background-color: var(--bg-card);
+            border-radius: 28px 28px 0 0;
+            padding: 22px 20px max(26px, env(safe-area-inset-bottom));
+            box-shadow: var(--shadow-float);
+            border-top: 1px solid var(--border-color);
+        }
+
+        @media (min-width: 520px) {
+            .modal-sheet {
+                border-radius: 28px;
+                border: 1px solid var(--border-color);
+            }
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .modal-title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .close-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background-color: var(--bg-surface);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 11px 13px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-surface);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            border-color: var(--coral);
+        }
+
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .select-chip {
+            padding: 7px 12px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 700;
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .select-chip.active-coral {
+            background-color: var(--peach-bg);
+            border-color: var(--coral);
+            color: var(--coral);
+        }
+
+        .select-chip.active-sage {
+            background-color: var(--sage-bg);
+            border-color: var(--sage);
+            color: var(--sage-dark);
+        }
+
+        .temp-stepper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border-color);
+            padding: 16px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 12px;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .step-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-primary);
+            flex-shrink: 0;
+        }
+
+        .temp-big-display {
+            font-size: 36px;
+            font-weight: 900;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        input[type="range"].temp-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: var(--radius-full);
+            outline: none;
+            cursor: pointer;
+            background: var(--bg-surface);
+        }
+
+        input[type="range"].temp-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--slider-color, var(--coral));
+            border: 3px solid var(--bg-card);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .btn-coral, .btn-sage, .btn-secondary, .btn-danger {
+            height: 46px;
+            padding: 0 16px;
+            border-radius: var(--radius-full);
+            font-size: 14px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-coral { flex: 1; background-color: var(--coral); color: #ffffff; }
+        .btn-sage { flex: 1; background-color: var(--sage); color: #ffffff; }
+        .btn-secondary { background-color: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-primary); }
+        .btn-danger { background-color: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger); }
+
+        /* 하단 토스트 */
+        .toast {
+            position: fixed;
+            bottom: calc(92px + env(safe-area-inset-bottom));
+            left: 50%;
+            transform: translate(-50%, 16px);
+            z-index: 80;
+            background-color: #3A2D28;
+            color: #FAF5EE;
+            padding: 11px 18px;
+            border-radius: var(--radius-full);
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow-float);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s, transform 0.2s;
+            max-width: 92vw;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+            pointer-events: auto;
+        }
+
+        .toast-undo-btn {
+            color: #F8CBB8;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: var(--radius-full);
+            background-color: rgba(241, 120, 84, 0.25);
+        }
+
+        /* ============================================================
+           12. 가족 메인 홈(Home Hub) & 상세 케어 헤더 스타일
+           ============================================================ */
+        .view-fade {
+            animation: viewFadeIn 0.2s ease-out;
+        }
+
+        @keyframes viewFadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .home-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background-color: var(--bg-app);
+            padding: max(16px, env(safe-area-inset-top)) 18px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .home-main {
+            flex: 1;
+            padding: 6px 18px calc(36px + env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .home-section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding: 0 2px;
+        }
+
+        .home-section-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .member-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .member-card {
+            background-color: var(--bg-card);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 16px 14px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .member-card:hover {
+            border-color: var(--peach-border);
+        }
+
+        .member-card:active {
+            transform: scale(0.98);
+        }
+
+        .member-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .member-card-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background-color: var(--peach-bg);
+            border: 1.5px solid var(--peach-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .member-card-edit {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: var(--bg-surface);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .member-card-name-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .member-card-name {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .age-pill {
+            padding: 2px 7px;
+            border-radius: var(--radius-full);
+            font-size: 10px;
+            font-weight: 800;
+            background-color: var(--bg-surface);
+            color: var(--text-secondary);
+        }
+
+        .member-card-status {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .member-temp-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+        }
+
+        .member-temp-val {
+            font-size: 15px;
+            font-weight: 900;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .member-med-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: var(--radius-full);
+            background-color: var(--sage-bg);
+            border: 1px solid var(--sage-border);
+            color: var(--sage-dark);
+            font-size: 10px;
+            font-weight: 800;
+            width: fit-content;
+        }
+
+        .member-card-add {
+            background-color: var(--bg-surface);
+            border: 1.5px dashed var(--border-strong);
+            border-radius: var(--radius-lg);
+            padding: 16px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 158px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 800;
+            transition: background-color 0.15s ease;
+        }
+
+        .member-card-add:hover {
+            background-color: var(--bg-surface-hover);
+        }
+
+        .member-add-plus {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--coral);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        /* 가족 고유 초대 카드 */
+        .invite-code-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            margin-bottom: 12px;
+        }
+
+        .invite-code-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        .invite-code-val {
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            color: var(--text-primary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .regen-btn {
+            padding: 6px 10px;
+            border-radius: var(--radius-full);
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+        }
+
+        .invite-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .invite-actions .btn-coral,
+        .invite-actions .btn-sage,
+        .invite-actions .btn-secondary {
+            flex: none;
+            width: 100%;
+            height: 46px;
+            min-height: 46px;
+        }
+
+        .join-panel {
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+        }
+
+        .caregiver-home-box {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* 상세 케어 화면 상단 바 */
+        .detail-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .detail-logo-home-btn {
+            display: inline-flex;
+            align-items: center;
+            height: 34px;
+            padding: 2px 4px;
+            border-radius: var(--radius-sm);
+            flex-shrink: 0;
+        }
+
+        .detail-logo-home-btn .brand-wordmark-svg {
+            height: 22px;
+            width: auto;
+        }
+
+        .detail-member-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 34px;
+            padding: 0 12px;
+            border-radius: var(--radius-full);
+            background-color: var(--peach-bg);
+            border: 1px solid var(--peach-border);
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-primary);
+            max-width: 150px;
+        }
+
+        .detail-member-pill span.name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .detail-util-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .summary-pill-btn {
+            height: 34px;
+            padding: 0 11px;
+            border-radius: var(--radius-full);
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .quick-switch-pop {
+            margin-bottom: 12px;
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .quick-switch-pop::-webkit-scrollbar { display: none; }
+
+        .emoji-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .emoji-opt-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border-color);
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .emoji-opt-btn.active {
+            background-color: var(--peach-bg);
+            border-color: var(--coral);
+        }
+
+        /* PWA 홈 화면 설치 안내 스텝 카드 */
+        .pwa-step-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .pwa-step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 12px 13px;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        .pwa-step-num {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background-color: var(--coral);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- ========================================================
+             PAGE 1: 가족 메인 홈 (Family Main Home Hub)
+             ======================================================== -->
+        <div id="page-home" class="view-fade" style="display:flex; flex-direction:column; flex:1;">
+            <header class="home-header">
+                <h1 class="app-title brand-logo-wrap" aria-label="bodeum">
+                    <!-- bodeum 3번 따뜻(Warm) 영문 워드마크 인라인 SVG -->
+                    <svg class="brand-wordmark-svg" viewBox="0 0 190 54" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 39 14.5 Q 49 9.5 59 14.5" fill="none" stroke="var(--logo-accent)" stroke-width="4.2" stroke-linecap="round"/>
+                        <path d="M 123.5 43.5 Q 132.5 48.5 141.5 43.5" fill="none" stroke="var(--logo-accent)" stroke-width="4.2" stroke-linecap="round"/>
+                        <g fill="none" stroke="var(--logo-ink)" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="9" x2="12" y2="37"/>
+                            <circle cx="21" cy="28" r="9"/>
+                            <circle cx="49" cy="28" r="9"/>
+                            <circle cx="77" cy="28" r="9"/>
+                            <line x1="86" y1="9" x2="86" y2="37"/>
+                            <path d="M 96 28 H 114"/>
+                            <path d="M 114 28 A 9 9 0 1 0 111.5 34.2"/>
+                            <path d="M 125 19 V 29.5 A 7.5 7.5 0 0 0 140 29.5 V 19"/>
+                            <line x1="140" y1="29.5" x2="140" y2="37"/>
+                            <line x1="152" y1="19" x2="152" y2="37"/>
+                            <path d="M 152 26.5 A 7 7 0 0 1 166 26.5 V 37"/>
+                            <path d="M 166 26.5 A 7 7 0 0 1 180 26.5 V 37"/>
+                        </g>
+                    </svg>
+                </h1>
+                <div class="util-row">
+                    <button type="button" id="btn-pwa-install" class="util-icon-btn" onclick="handlePwaInstallClick()" title="홈 화면에 앱 설치" aria-label="홈 화면에 앱 설치">📲</button>
+                    <button type="button" class="util-icon-btn" onclick="openBackupModal()" title="백업 및 복원" aria-label="백업 및 복원">💾</button>
+                    <button type="button" id="btn-dark-toggle-home" class="util-icon-btn" onclick="toggleDarkMode()" title="야간 모드 전환" aria-label="야간 모드 전환">🌙</button>
+                </div>
+            </header>
+
+            <main class="home-main">
+                <!-- Section A: 우리 가족 구성원 선택 및 추가 -->
+                <section>
+                    <div class="home-section-head">
+                        <h2 class="home-section-title">우리 가족 구성원</h2>
+                        <span class="card-sub">카드를 눌러 기록 보기</span>
+                    </div>
+                    <div id="home-member-grid" class="member-grid"></div>
+                </section>
+
+                <!-- Section B: 우리 가족 고유 초대 · 함께 기록 -->
+                <section class="card">
+                    <div class="card-title-row" style="margin-bottom:10px;">
+                        <h2 class="card-title">우리 가족 고유 초대 · 함께 기록</h2>
+                        <span class="card-sub">스마트 병합</span>
+                    </div>
+
+                    <p style="margin:0 0 12px; font-size:13px; color:var(--text-secondary); line-height:1.5;">
+                        가족을 초대해 체온·해열제 기록과 정기 약 복용 여부를 함께 확인하고 크로스체크해보세요.
+                    </p>
+
+                    <div class="invite-actions">
+                        <button type="button" class="btn-coral" style="width:100%;" onclick="openInviteModal()">💌 가족 초대하기</button>
+                        <button type="button" class="btn-secondary" style="width:100%;" onclick="toggleHomeJoinPanel()">🤝 초대 코드로 합류 / 기록 병합</button>
+                    </div>
+
+                    <div id="home-join-panel" class="join-panel hidden">
+                        <label class="form-label" for="home-join-input">가족이 보낸 초대·공유 코드(FTC2:...) 붙여넣기</label>
+                        <textarea id="home-join-input" rows="3" class="form-textarea" style="background:var(--bg-card);" placeholder="복사한 가족 초대 메시지나 FTC2:... 코드를 붙여넣으세요"></textarea>
+                        <button type="button" class="btn-sage" style="width:100%; margin-top:8px;" onclick="importFamilyFromHome()">중복 없이 기록 병합하기</button>
+                    </div>
+
+                    <!-- 현재 기록자(보호자) 퀵 선택 -->
+                    <div class="caregiver-home-box">
+                        <div class="member-bar" style="margin-bottom:8px;">
+                            <span style="font-size:12px; font-weight:800; color:var(--text-secondary);">현재 기록자(보호자)</span>
+                            <button type="button" onclick="toggleHomeAddCaregiver()" style="font-size:12px; font-weight:800; color:var(--coral);">+ 보호자 추가</button>
+                        </div>
+                        <div id="home-caregiver-chips" class="member-chips"></div>
+                        <div id="home-add-caregiver-row" class="hidden" style="display:flex; gap:6px; margin-top:8px;">
+                            <input type="text" id="home-new-caregiver-input" class="form-input" placeholder="보호자 호칭 (예: 할머니, 이모)">
+                            <button type="button" class="btn-coral" style="flex:0 0 auto; height:42px; padding:0 14px;" onclick="addCaregiverFromHome()">추가</button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- ========================================================
+             PAGE 2: 구성원 상세 케어 화면 (Detailed Care View)
+             ======================================================== -->
+        <div id="page-detail" class="hidden view-fade" style="display:flex; flex-direction:column; flex:1;">
+            <header class="app-header">
+                <div class="detail-top-bar">
+                    <button type="button" class="detail-logo-home-btn" onclick="navigateToHome()" title="가족 홈으로 이동" aria-label="bodeum 가족 홈으로 이동">
+                        <svg class="brand-wordmark-svg" viewBox="0 0 190 54" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M 39 14.5 Q 49 9.5 59 14.5" fill="none" stroke="var(--logo-accent)" stroke-width="4.2" stroke-linecap="round"/>
+                            <path d="M 123.5 43.5 Q 132.5 48.5 141.5 43.5" fill="none" stroke="var(--logo-accent)" stroke-width="4.2" stroke-linecap="round"/>
+                            <g fill="none" stroke="var(--logo-ink)" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="9" x2="12" y2="37"/>
+                                <circle cx="21" cy="28" r="9"/>
+                                <circle cx="49" cy="28" r="9"/>
+                                <circle cx="77" cy="28" r="9"/>
+                                <line x1="86" y1="9" x2="86" y2="37"/>
+                                <path d="M 96 28 H 114"/>
+                                <path d="M 114 28 A 9 9 0 1 0 111.5 34.2"/>
+                                <path d="M 125 19 V 29.5 A 7.5 7.5 0 0 0 140 29.5 V 19"/>
+                                <line x1="140" y1="29.5" x2="140" y2="37"/>
+                                <line x1="152" y1="19" x2="152" y2="37"/>
+                                <path d="M 152 26.5 A 7 7 0 0 1 166 26.5 V 37"/>
+                                <path d="M 166 26.5 A 7 7 0 0 1 180 26.5 V 37"/>
+                            </g>
+                        </svg>
+                    </button>
+                    <button type="button" id="detail-member-pill" class="detail-member-pill" onclick="toggleDetailQuickSwitch()" title="구성원 빠른 전환">
+                        <span id="detail-member-emoji">👶</span>
+                        <span id="detail-member-name" class="name">아기</span>
+                        <span style="font-size:10px; opacity:0.7;">▾</span>
+                    </button>
+                    <div class="detail-util-group">
+                        <button type="button" class="summary-pill-btn" onclick="copyMedicalSummary()" title="진료용 요약 복사">📋 진료 요약</button>
+                        <button type="button" id="btn-dark-toggle" class="util-icon-btn" onclick="toggleDarkMode()" title="야간 모드 전환" aria-label="야간 모드 전환">🌙</button>
+                    </div>
+                </div>
+
+                <!-- 구성원 빠른 전환 바 (토글) -->
+                <div id="detail-quick-switch" class="quick-switch-pop hidden"></div>
+
+                <!-- 필 세그먼트 탭 -->
+                <div class="pill-tabs">
+                    <button type="button" id="tab-fever" class="pill-tab-btn active-fever" onclick="switchMainTab('fever')">열·해열제</button>
+                    <button type="button" id="tab-regular" class="pill-tab-btn" onclick="switchMainTab('regular')">
+                        <span>정기 약·주사</span>
+                        <span id="regular-pending-badge" class="pending-badge hidden">0</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- 메인 콘텐츠 -->
+            <main class="app-main">
+                <!-- 인앱 복용 알람 배너 -->
+                <div id="inapp-alarm-banner" class="inapp-alarm hidden"></div>
+
+                <!-- 뷰 1: 열·해열제 -->
+                <div id="view-fever" style="display:flex; flex-direction:column; gap:16px;">
+                    <!-- 1) 히어로 체온 카드 + 친절한 대처 가이드 -->
+                    <section class="card" id="hero-temp-card"></section>
+
+                    <!-- 2) 정돈된 해열제 교차 복용 카드 -->
+                    <section class="card" id="cross-dosing-card"></section>
+
+                    <!-- 3) 오늘의 체온 변화 차트 -->
+                    <section class="card">
+                        <div class="card-title-row">
+                            <h2 class="card-title">오늘의 체온 변화</h2>
+                            <span class="card-sub">포인트를 탭해 상세 보기</span>
+                        </div>
+                        <div id="chart-container" class="chart-svg-wrap"></div>
+                        <div id="chart-tooltip" class="chart-tooltip hidden"></div>
+                    </section>
+
+                    <!-- 4) 타임라인 (좌->우 스와이프 삭제) -->
+                    <section class="card">
+                        <div class="card-title-row">
+                            <h2 class="card-title">타임라인</h2>
+                            <span class="card-sub">우측으로 밀어 삭제 →</span>
+                        </div>
+                        <div id="timeline-container" class="timeline-list"></div>
+                    </section>
+                </div>
+
+                <!-- 뷰 2: 정기 약·주사 -->
+                <div id="view-regular" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+                    <section class="card">
+                        <div class="member-bar">
+                            <div style="display:flex; align-items:center; gap:6px; min-width:0; flex:1;">
+                                <span style="font-size:12px; font-weight:800; color:var(--text-secondary); flex-shrink:0;">현재 기록자:</span>
+                                <div id="quick-member-chips" class="member-chips"></div>
+                            </div>
+                            <button type="button" onclick="openFamilyModal()" style="font-size:12px; font-weight:800; color:var(--coral); flex-shrink:0;">관리</button>
+                        </div>
+                        <div class="alarm-row">
+                            <div>
+                                <div style="font-size:13px; font-weight:800;">🔔 앱 실행 중 복용 알림</div>
+                                <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">예정 시간에 브라우저 알림 및 상단 배너 표시</div>
+                            </div>
+                            <button type="button" id="btn-toggle-alarm" class="switch-btn" onclick="toggleAlarmSetting()" aria-label="복용 알림 토글">
+                                <span class="switch-knob"></span>
+                            </button>
+                        </div>
+                    </section>
+
+                    <section>
+                        <div class="card-title-row" style="padding:0 4px;">
+                            <h2 class="card-title">오늘의 복용 체크 <span id="regular-today-date" class="card-sub"></span></h2>
+                            <span id="regular-today-progress" style="font-size:12px; font-weight:800; color:var(--sage-dark);"></span>
+                        </div>
+                        <div id="regular-today-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+                    </section>
+
+                    <section>
+                        <div class="card-title-row" style="padding:0 4px;">
+                            <h2 class="card-title">등록된 정기 약·주사</h2>
+                            <span id="regular-all-count" class="card-sub"></span>
+                        </div>
+                        <div id="regular-all-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+                    </section>
+                </div>
+            </main>
+
+            <!-- 하단 플로팅 액션 독 -->
+            <div class="bottom-dock-wrap">
+                <div class="bottom-dock">
+                    <div id="dock-fever" class="dock-grid-2">
+                        <button type="button" class="dock-btn coral" onclick="openTempModal()">🌡️ 체온 기록</button>
+                        <button type="button" class="dock-btn sage" onclick="openMedModal()">💊 해열제 기록</button>
+                    </div>
+                    <div id="dock-regular" class="hidden">
+                        <button type="button" class="dock-btn sage" onclick="openRegularMedModal()">+ 정기 약·주사 추가</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모달 1: 체온 기록 -->
+    <div id="modal-temp" class="modal-backdrop hidden">
+        <div class="modal-sheet">
+            <div class="modal-head">
+                <h3 class="modal-title">🌡️ 체온 기록</h3>
+                <button type="button" class="close-btn" onclick="closeModal('modal-temp')">✕</button>
+            </div>
+
+            <div class="temp-stepper" id="temp-stepper-box">
+                <button type="button" class="step-btn" onclick="adjustTemp(-0.1)">-0.1</button>
+                <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+                    <div id="temp-modal-display" class="temp-big-display">38.2°C</div>
+                    <span id="temp-modal-grade-badge" class="grade-badge badge-fever">발열</span>
+                </div>
+                <button type="button" class="step-btn" onclick="adjustTemp(0.1)">+0.1</button>
+            </div>
+
+            <div class="form-group">
+                <input type="range" id="temp-slider" class="temp-slider" min="35.0" max="41.0" step="0.1" value="38.2" oninput="setTempValue(parseFloat(this.value))">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">빠른 프리셋</label>
+                <div class="chip-row" id="temp-presets">
+                    <button type="button" class="select-chip" data-preset="36.5" onclick="setTempValue(36.5)">36.5°</button>
+                    <button type="button" class="select-chip" data-preset="37.2" onclick="setTempValue(37.2)">37.2°</button>
+                    <button type="button" class="select-chip" data-preset="37.8" onclick="setTempValue(37.8)">37.8°</button>
+                    <button type="button" class="select-chip" data-preset="38.2" onclick="setTempValue(38.2)">38.2°</button>
+                    <button type="button" class="select-chip" data-preset="38.8" onclick="setTempValue(38.8)">38.8°</button>
+                    <button type="button" class="select-chip" data-preset="39.2" onclick="setTempValue(39.2)">39.2°</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">측정 시간</label>
+                <div class="chip-row" style="margin-bottom:8px;">
+                    <button type="button" class="select-chip" onclick="setModalTimeOffset('temp', 0)">지금</button>
+                    <button type="button" class="select-chip" onclick="setModalTimeOffset('temp', 10)">-10분</button>
+                    <button type="button" class="select-chip" onclick="setModalTimeOffset('temp', 30)">-30분</button>
+                    <button type="button" class="select-chip" onclick="setModalTimeOffset('temp', 60)">-1시간</button>
+                </div>
+                <input type="datetime-local" id="temp-time-input" class="form-input">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">동반 증상 (선택)</label>
+                <div class="chip-row" id="symptom-chips"></div>
+            </div>
+
+            <div class="btn-row">
+                <button type="button" id="btn-save-temp" class="btn-coral" onclick="saveTempRecord()">체온 저장하기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모달 2: 해열제 기록 -->
+    <div id="modal-med" class="modal-backdrop hidden">
+        <div class="modal-sheet">
+            <div class="modal-head">
+                <h3 class="modal-title">💊 해열제 복용 기록</h3>
+                <button type="button" class="close-btn" onclick="closeModal('modal-med')">✕</button>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">해열제 계열 선택</label>
+                <div style="display:flex; flex-direction:column; gap:6px;" id="med-category-list">
+                    <button type="button" class="select-chip" style="text-align:left; padding:11px 14px; border-radius:16px;" data-cat="acetaminophen" onclick="selectMedCategory('acetaminophen')">
+                        <strong>아세트아미노펜</strong> <span style="font-size:11px; opacity:0.8;">(타이레놀 · 챔프 빨강)</span>
+                    </button>
+                    <button type="button" class="select-chip" style="text-align:left; padding:11px 14px; border-radius:16px;" data-cat="ibuprofen" onclick="selectMedCategory('ibuprofen')">
+                        <strong>이부프로펜</strong> <span style="font-size:11px; opacity:0.8;">(부루펜 · 챔프 파랑 · NSAIDs)</span>
+                    </button>
+                    <button type="button" class="select-chip" style="text-align:left; padding:11px 14px; border-radius:16px;" data-cat="dexibuprofen" onclick="selectMedCategory('dexibuprofen')">
+                        <strong>덱시부프로펜</strong> <span style="font-size:11px; opacity:0.8;">(맥시부펜 · 애니펜 · NSAIDs)</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">복용 용량 (<span id="med-dosage-hint">프로필 맞춤</span>)</label>
+                <div class="chip-row" id="med-dosage-chips" style="margin-bottom:8px;"></div>
+                <input type="text" id="med-dosage-input" class="form-input" placeholder="직접 입력 (예: 4ml, 1정)">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">복용 시간</label>
+                <div class="chip-row" style="margin-bottom:8px;">
+                    <button type="button" class="select-chip" onclick="setModalTimeOffset('med', 0)">지금</button>
+                    <button type="button" class="select-chip" onclick="setModalTimeOffset('med', 10)">-10분</button>
+                    <button type="button" class="select-chip" onclick="setModalTimeOffset('med', 30)">-30분</button>
+                    <button type="button" class="select-chip" onclick="setModalTimeOffset('med', 60)">-1시간</button>
+                </div>
+                <input type="datetime-local" id="med-time-input" class="form-input">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">메모 (선택)</label>
+                <input type="text" id="med-memo-input" class="form-input" placeholder="예: 식후 복용, 잘 먹음">
+            </div>
+
+            <div class="btn-row">
+                <button type="button" class="btn-sage" onclick="saveMedRecord()">해열제 저장하기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모달 3: 프로필 추가/수정 -->
+    <div id="modal-profile" class="modal-backdrop hidden">
+        <div class="modal-sheet">
+            <div class="modal-head">
+                <h3 class="modal-title" id="profile-modal-title">구성원 추가</h3>
+                <button type="button" class="close-btn" onclick="closeModal('modal-profile')">✕</button>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">아바타 선택</label>
+                <div id="profile-emoji-grid" class="emoji-grid"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">이름 / 애칭</label>
+                <input type="text" id="profile-name-input" class="form-input" placeholder="예: 아기, 엄마, 아빠">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">연령대 (해열제 용량 단위 자동 전환)</label>
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
+                    <button type="button" id="age-btn-infant" class="select-chip" onclick="selectProfileAge('infant')">👶 영유아</button>
+                    <button type="button" id="age-btn-child" class="select-chip" onclick="selectProfileAge('child')">🧒 어린이</button>
+                    <button type="button" id="age-btn-adult" class="select-chip" onclick="selectProfileAge('adult')">👩 성인</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">체중 kg (선택)</label>
+                <input type="number" step="0.1" id="profile-weight-input" class="form-input" placeholder="예: 12.5">
+            </div>
+
+            <div class="btn-row">
+                <button type="button" id="btn-delete-profile" class="btn-danger hidden" onclick="deleteCurrentEditingProfile()">삭제</button>
+                <button type="button" class="btn-coral" onclick="saveProfile()">저장하기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모달 4: 정기 약·주사 등록/수정 -->
+    <div id="modal-regular-med" class="modal-backdrop hidden">
+        <div class="modal-sheet">
+            <div class="modal-head">
+                <h3 class="modal-title" id="reg-modal-title">정기 약·주사 추가</h3>
+                <button type="button" class="close-btn" onclick="closeModal('modal-regular-med')">✕</button>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">구분</label>
+                <div class="dock-grid-2">
+                    <button type="button" data-reg-type="pill" class="select-chip reg-type-btn" onclick="selectRegType('pill')">💊 알약 · 시럽</button>
+                    <button type="button" data-reg-type="injection" class="select-chip reg-type-btn" onclick="selectRegType('injection')">💉 주사</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">약 / 주사 이름</label>
+                <input type="text" id="reg-name-input" class="form-input" placeholder="예: 혈압약, 인슐린, 비타민D">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">용량 / 복용 메모 (선택)</label>
+                <input type="text" id="reg-dosage-input" class="form-input" placeholder="예: 1정 아침 식후">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">복용 주기</label>
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-bottom:8px;">
+                    <button type="button" data-reg-sched="daily" class="select-chip reg-sched-btn" onclick="selectRegSchedule('daily')">매일</button>
+                    <button type="button" data-reg-sched="weekly" class="select-chip reg-sched-btn" onclick="selectRegSchedule('weekly')">특정 요일</button>
+                    <button type="button" data-reg-sched="interval" class="select-chip reg-sched-btn" onclick="selectRegSchedule('interval')">N일 간격</button>
+                </div>
+                <div id="reg-weekly-box" class="weekday-grid hidden"></div>
+                <div id="reg-interval-box" class="dock-grid-2 hidden">
+                    <div>
+                        <label class="form-label">간격 (일)</label>
+                        <input type="number" id="reg-interval-days" class="form-input" min="2" max="90" value="2">
+                    </div>
+                    <div>
+                        <label class="form-label">시작일</label>
+                        <input type="date" id="reg-start-date" class="form-input">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">복용 예정 시간</label>
+                <div id="reg-times-list" class="chip-row" style="margin-bottom:8px;"></div>
+                <div style="display:flex; gap:6px;">
+                    <input type="time" id="reg-new-time-input" class="form-input" value="08:00" style="flex:1;">
+                    <button type="button" class="btn-secondary" style="height:42px;" onclick="addRegTime()">+ 추가</button>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button type="button" id="btn-delete-reg" class="btn-danger hidden" onclick="deleteRegularMed()">삭제</button>
+                <button type="button" class="btn-sage" onclick="saveRegularMed()">저장하기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모달 5: 가족 공유 & 크로스체크 -->
+    <div id="modal-family" class="modal-backdrop hidden">
+        <div class="modal-sheet">
+            <div class="modal-head">
+                <h3 class="modal-title">👨‍👩‍👧 가족 공유 · 크로스체크</h3>
+                <button type="button" class="close-btn" onclick="closeModal('modal-family')">✕</button>
+            </div>
+
+            <div class="form-group" style="background:var(--bg-surface); padding:13px; border-radius:18px;">
+                <label class="form-label">1. 가족 멤버 (탭하여 현재 기록자 선택)</label>
+                <div id="family-member-list" class="chip-row" style="margin-bottom:10px;"></div>
+                <div style="display:flex; gap:6px;">
+                    <input type="text" id="new-member-name" class="form-input" style="background:var(--bg-card);" placeholder="가족 호칭 (예: 엄마, 아빠)">
+                    <button type="button" class="btn-coral" style="flex:0 0 auto; height:42px; padding:0 14px;" onclick="addFamilyMember()">+ 추가</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">2. 가족에게 현재 기록 공유하기</label>
+                <button type="button" class="btn-coral" style="width:100%;" onclick="copyFamilyShareCode()">공유 코드(FTC2) 복사하기</button>
+            </div>
+
+            <div class="form-group" style="border-top:1px solid var(--border-color); padding-top:14px; margin-bottom:0;">
+                <label class="form-label">3. 가족이 보낸 코드 불러와 스마트 병합</label>
+                <textarea id="family-import-input" rows="3" class="form-textarea" placeholder="FTC2:... 코드를 붙여넣으세요"></textarea>
+                <button type="button" class="btn-sage" style="width:100%; margin-top:8px;" onclick="importFamilyShareCode()">가족 기록 스마트 병합</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모달 6: JSON 백업 및 복원 -->
+    <div id="modal-backup" class="modal-backdrop hidden">
+        <div class="modal-sheet">
+            <div class="modal-head">
+                <h3 class="modal-title">💾 데이터 백업 및 복원</h3>
+                <button type="button" class="close-btn" onclick="closeModal('modal-backup')">✕</button>
+            </div>
+
+            <div id="backup-stats-box" style="background:var(--bg-surface); padding:11px 14px; border-radius:14px; font-size:12px; font-weight:700; margin-bottom:14px;"></div>
+
+            <div class="form-group">
+                <label class="form-label">백업 내보내기</label>
+                <div class="dock-grid-2">
+                    <button type="button" class="btn-secondary" onclick="downloadJsonBackup()">📥 JSON 저장</button>
+                    <button type="button" class="btn-secondary" onclick="copyJsonBackup()">📋 텍스트 복사</button>
+                </div>
+            </div>
+
+            <div class="form-group" style="border-top:1px solid var(--border-color); padding-top:14px; margin-bottom:0;">
+                <label class="form-label">복원 방식</label>
+                <div class="dock-grid-2" style="margin-bottom:8px;">
+                    <button type="button" id="restore-mode-merge" class="select-chip" onclick="setRestoreMode('merge')">기존 기록과 병합</button>
+                    <button type="button" id="restore-mode-overwrite" class="select-chip" onclick="setRestoreMode('overwrite')">덮어쓰기 복원</button>
+                </div>
+                <input type="file" id="json-file-input" accept=".json,application/json" class="form-input" style="margin-bottom:8px;" onchange="handleJsonFileSelect(event)">
+                <textarea id="json-restore-textarea" rows="3" class="form-textarea" placeholder="또는 백업 JSON 텍스트를 붙여넣으세요"></textarea>
+                <button type="button" class="btn-coral" style="width:100%; margin-top:8px;" onclick="importJsonData()">데이터 복원 적용</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모달 7: 커스텀 확인 대화상자 -->
+    <div id="modal-confirm" class="modal-backdrop hidden" style="align-items:center; padding:16px;">
+        <div class="modal-sheet" style="border-radius:24px; max-width:340px;">
+            <h3 id="confirm-title" class="modal-title" style="margin-bottom:8px;">확인</h3>
+            <p id="confirm-message" style="margin:0 0 18px; font-size:13px; color:var(--text-secondary);"></p>
+            <div class="dock-grid-2">
+                <button type="button" class="btn-secondary" onclick="closeModal('modal-confirm')">취소</button>
+                <button type="button" id="confirm-ok-btn" class="btn-danger" style="background:var(--danger); color:#fff; border:none;">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모달 8: 가족 초대 코드 표시 및 공유 -->
+    <div id="modal-invite" class="modal-backdrop hidden">
+        <div class="modal-sheet">
+            <div class="modal-head">
+                <h3 class="modal-title">💌 우리 가족 초대하기</h3>
+                <button type="button" class="close-btn" onclick="closeModal('modal-invite')">✕</button>
+            </div>
+
+            <p style="margin:0 0 14px; font-size:13px; color:var(--text-secondary); line-height:1.5;">
+                아래 가족 고유 코드를 공유하면 가족이 현재 기록을 중복 없이 합쳐 함께 관리할 수 있어요.
+            </p>
+
+            <div class="invite-code-box">
+                <div>
+                    <div class="invite-code-label">우리 가족 고유 코드</div>
+                    <div id="invite-modal-code" class="invite-code-val">BDM-0000</div>
+                </div>
+                <button type="button" class="regen-btn" onclick="regenerateFamilyCode()">🔄 재발급</button>
+            </div>
+
+            <div class="invite-actions">
+                <button type="button" class="btn-coral" style="width:100%;" onclick="shareFamilyInvite()">📤 가족에게 공유하기</button>
+                <button type="button" class="btn-secondary" style="width:100%;" onclick="copyFamilyInviteBundle()">📋 초대 코드 복사 (기록 포함)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모달 9: 홈 화면에 앱 설치 안내 (PWA) -->
+    <div id="modal-pwa-guide" class="modal-backdrop hidden">
+        <div class="modal-sheet">
+            <div class="modal-head">
+                <h3 class="modal-title">📲 홈 화면에 앱처럼 설치</h3>
+                <button type="button" class="close-btn" onclick="closeModal('modal-pwa-guide')">✕</button>
+            </div>
+
+            <p style="margin:0 0 14px; font-size:13px; color:var(--text-secondary); line-height:1.5;">
+                홈 화면에 추가하면 주소창 없이 일반 앱과 똑같은 전체 화면과 보듬 아이콘으로 바로 실행할 수 있어요.
+            </p>
+
+            <div id="pwa-guide-steps" class="pwa-step-list"></div>
+
+            <div class="btn-row">
+                <button type="button" class="btn-coral" onclick="closeModal('modal-pwa-guide')">확인했어요</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 하단 토스트 -->
+    <div id="toast" class="toast">
+        <span id="toast-msg"></span>
+        <button type="button" id="toast-undo-btn" class="toast-undo-btn hidden" onclick="undoLastDelete()">실행 취소</button>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const STORAGE_KEY = 'fever_tracker_app_data_v1';
+            const LEGACY_KEY = 'fever_care_app_v1';
+            const WEEKDAY_LABELS = ['일', '월', '화', '수', '목', '금', '토'];
+            const SYMPTOM_OPTIONS = ['오한', '기침', '콧물', '처짐', '구토', '발진'];
+            const AVATAR_OPTIONS = ['👶', '🧒', '👧', '👦', '👩', '👨', '👵', '👴'];
+            const MED_META = {
+                acetaminophen: { name: '아세트아미노펜', group: 'acetaminophen', minHours: 4 },
+                ibuprofen:     { name: '이부프로펜',     group: 'nsaids',        minHours: 6 },
+                dexibuprofen:  { name: '덱시부프로펜',   group: 'nsaids',        minHours: 6 }
+            };
+
+            let state = null;
+            let currentView = 'home'; // 'home' | 'detail'
+            let lastDeletedRecord = null;
+            let toastTimer = null;
+            let confirmCallback = null;
+            let openSwipeId = null;
+            let isSwiping = false;
+            let deferredInstallPrompt = null;
+            const firedAlarmKeys = new Set();
+
+            const modalState = {
+                tempValue: 38.2,
+                tempSymptoms: [],
+                medCategory: 'acetaminophen',
+                editingProfileId: null,
+                profileAge: 'infant',
+                profileAvatar: '👶',
+                editingRegMedId: null,
+                regType: 'pill',
+                regScheduleType: 'daily',
+                regDaysOfWeek: [1, 2, 3, 4, 5],
+                regTimes: ['08:00'],
+                restoreMode: 'merge'
+            };
+
+            // ============================================================
+            // 0. PWA 동적 아이콘(PNG) & 매니페스트 초기화
+            // ============================================================
+            function createBodeumPngIcon(size) {
+                try {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext('2d');
+                    if (!ctx) return null;
+
+                    // 배경 (#FAF5EE)
+                    ctx.fillStyle = '#FAF5EE';
+                    ctx.fillRect(0, 0, size, size);
+
+                    const s = size / 180;
+                    ctx.lineCap = 'round';
+                    ctx.lineJoin = 'round';
+
+                    // 상단 웜 코랄 아치
+                    ctx.strokeStyle = '#F17854';
+                    ctx.lineWidth = 15 * s;
+                    ctx.beginPath();
+                    ctx.moveTo(50 * s, 48 * s);
+                    ctx.quadraticCurveTo(90 * s, 28 * s, 130 * s, 48 * s);
+                    ctx.stroke();
+
+                    // 중앙 웜 브라운 원 ('o')
+                    ctx.strokeStyle = '#3D322C';
+                    ctx.lineWidth = 19 * s;
+                    ctx.beginPath();
+                    ctx.arc(90 * s, 96 * s, 33 * s, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    // 하단 웜 코랄 미소 곡선
+                    ctx.strokeStyle = '#F17854';
+                    ctx.lineWidth = 14 * s;
+                    ctx.beginPath();
+                    ctx.moveTo(58 * s, 146 * s);
+                    ctx.quadraticCurveTo(90 * s, 162 * s, 122 * s, 146 * s);
+                    ctx.stroke();
+
+                    return canvas.toDataURL('image/png');
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function initPwaSupport() {
+                const icon180 = createBodeumPngIcon(180);
+                const icon192 = createBodeumPngIcon(192);
+                const icon512 = createBodeumPngIcon(512);
+
+                if (icon180) {
+                    const appleLink = document.getElementById('apple-touch-icon-link');
+                    if (appleLink) appleLink.href = icon180;
+                }
+
+                try {
+                    const manifestObj = {
+                        name: '보듬 (bodeum) - 온 가족 열체크 & 투약 관리',
+                        short_name: '보듬',
+                        description: '온 가족 열체크, 해열제 교차복용 및 정기 투약 관리 홈 케어 앱',
+                        start_url: window.location.href,
+                        scope: './',
+                        display: 'standalone',
+                        orientation: 'portrait',
+                        background_color: '#FAF5EE',
+                        theme_color: '#FAF5EE',
+                        icons: []
+                    };
+                    if (icon192) manifestObj.icons.push({ src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' });
+                    if (icon512) manifestObj.icons.push({ src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' });
+
+                    const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                    const manifestUrl = URL.createObjectURL(blob);
+                    const manifestLink = document.getElementById('pwa-manifest-link');
+                    if (manifestLink) manifestLink.href = manifestUrl;
+                } catch (e) {}
+
+                // 이미 홈 화면 앱(standalone)으로 실행 중이면 설치 버튼 숨김
+                const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+                const installBtn = document.getElementById('btn-pwa-install');
+                if (installBtn && isStandalone) {
+                    installBtn.classList.add('hidden');
+                }
+
+                window.addEventListener('beforeinstallprompt', (e) => {
+                    e.preventDefault();
+                    deferredInstallPrompt = e;
+                    if (installBtn) installBtn.classList.remove('hidden');
+                });
+
+                window.addEventListener('appinstalled', () => {
+                    deferredInstallPrompt = null;
+                    if (installBtn) installBtn.classList.add('hidden');
+                    showToast('홈 화면에 보듬 앱이 설치되었어요');
+                });
+            }
+
+            function handlePwaInstallClick() {
+                if (deferredInstallPrompt) {
+                    deferredInstallPrompt.prompt();
+                    deferredInstallPrompt.userChoice.then(choice => {
+                        if (choice && choice.outcome === 'accepted') {
+                            showToast('보듬 앱을 설치하고 있어요');
+                        }
+                        deferredInstallPrompt = null;
+                    }).catch(() => {});
+                    return;
+                }
+
+                const ua = navigator.userAgent || '';
+                const isIOS = /iPhone|iPad|iPod/i.test(ua);
+                const stepsEl = document.getElementById('pwa-guide-steps');
+
+                if (isIOS) {
+                    stepsEl.innerHTML = ''
+                        + '<div class="pwa-step-item"><span class="pwa-step-num">1</span><div><strong>Safari</strong> 브라우저 하단의 <strong>공유 버튼(□↑)</strong>을 눌러주세요.</div></div>'
+                        + '<div class="pwa-step-item"><span class="pwa-step-num">2</span><div>메뉴를 아래로 내려 <strong>[홈 화면에 추가]</strong>를 선택합니다.</div></div>'
+                        + '<div class="pwa-step-item"><span class="pwa-step-num">3</span><div>우측 상단 <strong>[추가]</strong>를 누르면 홈 화면에 <strong>보듬</strong> 아이콘이 생성돼요.</div></div>';
+                } else {
+                    stepsEl.innerHTML = ''
+                        + '<div class="pwa-step-item"><span class="pwa-step-num">1</span><div>브라우저 우측 상단의 <strong>메뉴 버튼(⋮)</strong>을 눌러주세요.</div></div>'
+                        + '<div class="pwa-step-item"><span class="pwa-step-num">2</span><div><strong>[홈 화면에 추가]</strong> 또는 <strong>[앱 설치]</strong>를 선택합니다.</div></div>'
+                        + '<div class="pwa-step-item"><span class="pwa-step-num">3</span><div>설치가 완료되면 주소창 없는 전체 화면 앱으로 바로 실행돼요.</div></div>';
+                }
+                document.getElementById('modal-pwa-guide').classList.remove('hidden');
+            }
+
+            function generateInviteCode() {
+                const num = Math.floor(1000 + Math.random() * 9000);
+                return 'BDM-' + num;
+            }
+
+            function getDefaultAvatar(ageGroup) {
+                if (ageGroup === 'infant') return '👶';
+                if (ageGroup === 'child') return '🧒';
+                return '👩';
+            }
+
+            function getAgeLabel(ageGroup) {
+                if (ageGroup === 'infant') return '영유아';
+                if (ageGroup === 'child') return '어린이';
+                return '성인';
+            }
+
+            // ============================================================
+            // 1. 초기 샘플 데이터 및 안전한 LocalStorage 입출력
+            // ============================================================
+            function createSampleFirstRunState() {
+                const now = Date.now();
+                return {
+                    schemaVersion: 2,
+                    familyGroup: { id: 'fam_default', name: '우리 가족', inviteCode: generateInviteCode() },
+                    members: [
+                        { id: 'mem_me', name: '나', role: 'owner', createdAt: now },
+                        { id: 'mem_mom', name: '엄마', role: 'member', createdAt: now },
+                        { id: 'mem_dad', name: '아빠', role: 'member', createdAt: now }
+                    ],
+                    currentMemberId: 'mem_me',
+                    profiles: [
+                        { id: 'prof_baby', name: '아기', ageGroup: 'infant', avatar: '👶', weight: '11.5' },
+                        { id: 'prof_mom', name: '엄마', ageGroup: 'adult', avatar: '👩', weight: '' }
+                    ],
+                    activeProfileId: 'prof_baby',
+                    activeMainTab: 'fever',
+                    darkMode: false,
+                    alarmEnabled: false,
+                    records: [
+                        { id: 'sample_t1', profileId: 'prof_baby', type: 'temp', value: 37.5, symptoms: [], memo: '', timestamp: now - 4 * 3600000, recordedBy: '엄마', updatedAt: now },
+                        { id: 'sample_t2', profileId: 'prof_baby', type: 'temp', value: 37.8, symptoms: ['콧물'], memo: '', timestamp: now - 2.5 * 3600000, recordedBy: '엄마', updatedAt: now },
+                        { id: 'sample_m1', profileId: 'prof_baby', type: 'med', category: 'acetaminophen', dosage: '4ml', memo: '', timestamp: now - 76 * 60000, recordedBy: '엄마', updatedAt: now },
+                        { id: 'sample_t3', profileId: 'prof_baby', type: 'temp', value: 38.5, symptoms: ['보챔'], memo: '', timestamp: now - 50 * 60000, recordedBy: '나', updatedAt: now },
+                        { id: 'sample_t4', profileId: 'prof_baby', type: 'temp', value: 38.2, symptoms: [], memo: '', timestamp: now - 8 * 60000, recordedBy: '나', updatedAt: now }
+                    ],
+                    deletedRecordIds: {},
+                    regularMeds: [
+                        { id: 'sample_rm1', profileId: 'prof_mom', type: 'pill', name: '혈압약', dosage: '1정 아침 식후', scheduleType: 'daily', daysOfWeek: [0,1,2,3,4,5,6], intervalDays: 2, startDate: getTodayDateStr(), times: ['08:00'], active: true, createdAt: now, updatedAt: now }
+                    ],
+                    deletedRegularMedIds: {},
+                    regularLogs: {},
+                    updatedAt: now
+                };
+            }
+
+            function normalizeState(raw) {
+                const base = createSampleFirstRunState();
+                if (!raw || typeof raw !== 'object') return base;
+                const profiles = Array.isArray(raw.profiles) && raw.profiles.length > 0
+                    ? raw.profiles.map(p => {
+                        const ag = (p.ageGroup === 'adult' || p.ageGroup === 'child') ? p.ageGroup : 'infant';
+                        return {
+                            id: String(p.id || 'prof_' + Math.random().toString(36).slice(2, 7)),
+                            name: String(p.name || '가족'),
+                            ageGroup: ag,
+                            avatar: p.avatar ? String(p.avatar) : getDefaultAvatar(ag),
+                            weight: p.weight != null ? String(p.weight) : ''
+                        };
+                    })
+                    : base.profiles;
+                const members = Array.isArray(raw.members) && raw.members.length > 0
+                    ? raw.members.map(m => ({
+                        id: String(m.id || 'mem_' + Math.random().toString(36).slice(2, 7)),
+                        name: String(m.name || '가족'),
+                        role: m.role || 'member',
+                        createdAt: Number(m.createdAt) || Date.now()
+                    }))
+                    : base.members;
+                const fg = raw.familyGroup && typeof raw.familyGroup === 'object' ? Object.assign({}, raw.familyGroup) : Object.assign({}, base.familyGroup);
+                if (!fg.inviteCode) fg.inviteCode = generateInviteCode();
+                return {
+                    schemaVersion: 2,
+                    familyGroup: fg,
+                    members: members,
+                    currentMemberId: members.some(m => m.id === raw.currentMemberId) ? raw.currentMemberId : members[0].id,
+                    profiles: profiles,
+                    activeProfileId: profiles.some(p => p.id === raw.activeProfileId) ? raw.activeProfileId : profiles[0].id,
+                    activeMainTab: raw.activeMainTab === 'regular' ? 'regular' : 'fever',
+                    darkMode: Boolean(raw.darkMode),
+                    alarmEnabled: Boolean(raw.alarmEnabled),
+                    records: Array.isArray(raw.records) ? raw.records : [],
+                    deletedRecordIds: raw.deletedRecordIds && typeof raw.deletedRecordIds === 'object' ? raw.deletedRecordIds : {},
+                    regularMeds: Array.isArray(raw.regularMeds) ? raw.regularMeds : [],
+                    deletedRegularMedIds: raw.deletedRegularMedIds && typeof raw.deletedRegularMedIds === 'object' ? raw.deletedRegularMedIds : {},
+                    regularLogs: raw.regularLogs && typeof raw.regularLogs === 'object' ? raw.regularLogs : {},
+                    updatedAt: Number(raw.updatedAt) || Date.now()
+                };
+            }
+
+            function loadState() {
+                try {
+                    const saved = window.localStorage.getItem(STORAGE_KEY) || window.localStorage.getItem(LEGACY_KEY);
+                    if (saved) {
+                        const parsed = JSON.parse(saved);
+                        state = normalizeState(parsed.data || parsed);
+                        return;
+                    }
+                } catch (e) {}
+                state = createSampleFirstRunState();
+                persistState();
+            }
+
+            function persistState() {
+                state.updatedAt = Date.now();
+                try {
+                    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (e) {}
+            }
+
+            function mergeStates(base, incoming) {
+                const merged = normalizeState(base);
+                const inc = normalizeState(incoming);
+                const memMap = new Map();
+                merged.members.forEach(m => memMap.set(m.id, m));
+                inc.members.forEach(m => { if (!memMap.has(m.id)) memMap.set(m.id, m); });
+                merged.members = Array.from(memMap.values());
+
+                const profMap = new Map();
+                merged.profiles.forEach(p => profMap.set(p.id, p));
+                inc.profiles.forEach(p => { if (!profMap.has(p.id)) profMap.set(p.id, p); });
+                merged.profiles = Array.from(profMap.values());
+
+                merged.deletedRecordIds = Object.assign({}, merged.deletedRecordIds, inc.deletedRecordIds);
+                merged.deletedRegularMedIds = Object.assign({}, merged.deletedRegularMedIds, inc.deletedRegularMedIds);
+
+                const recMap = new Map();
+                merged.records.forEach(r => recMap.set(r.id, r));
+                inc.records.forEach(r => {
+                    const prev = recMap.get(r.id);
+                    if (!prev || (Number(r.updatedAt) || 0) > (Number(prev.updatedAt) || 0)) recMap.set(r.id, r);
+                });
+                merged.records = Array.from(recMap.values()).filter(r => !merged.deletedRecordIds[r.id] || (Number(r.updatedAt) || 0) > merged.deletedRecordIds[r.id]);
+
+                const rmMap = new Map();
+                merged.regularMeds.forEach(m => rmMap.set(m.id, m));
+                inc.regularMeds.forEach(m => {
+                    const prev = rmMap.get(m.id);
+                    if (!prev || (Number(m.updatedAt) || 0) > (Number(prev.updatedAt) || 0)) rmMap.set(m.id, m);
+                });
+                merged.regularMeds = Array.from(rmMap.values()).filter(m => !merged.deletedRegularMedIds[m.id] || (Number(m.updatedAt) || 0) > merged.deletedRegularMedIds[m.id]);
+
+                const logs = Object.assign({}, merged.regularLogs);
+                Object.keys(inc.regularLogs || {}).forEach(k => {
+                    const a = logs[k], b = inc.regularLogs[k];
+                    if (!a) logs[k] = b;
+                    else {
+                        const newer = (Number(b.updatedAt) || 0) >= (Number(a.updatedAt) || 0) ? b : a;
+                        const ccMap = new Map();
+                        (a.crossChecks || []).forEach(c => ccMap.set(c.memberId, c));
+                        (b.crossChecks || []).forEach(c => ccMap.set(c.memberId, c));
+                        logs[k] = Object.assign({}, newer, { crossChecks: Array.from(ccMap.values()) });
+                    }
+                });
+                merged.regularLogs = logs;
+                return merged;
+            }
+
+            // ============================================================
+            // 2. 공통 유틸리티, 날짜/시간 포맷터, 모달·토스트·클립보드
+            // ============================================================
+            function pad2(n) {
+                return String(n).padStart(2, '0');
+            }
+
+            function getTodayDateStr(dateObj) {
+                const d = dateObj instanceof Date ? dateObj : new Date();
+                return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+            }
+
+            function getCurrentTimeHHMM(dateObj) {
+                const d = dateObj instanceof Date ? dateObj : new Date();
+                return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+            }
+
+            function formatTimeHM(ts) {
+                const d = new Date(ts);
+                return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+            }
+
+            function formatElapsed(ts) {
+                const diffMin = Math.max(0, Math.floor((Date.now() - ts) / 60000));
+                if (diffMin < 1) return '방금 전';
+                if (diffMin < 60) return diffMin + '분 전';
+                const h = Math.floor(diffMin / 60);
+                const m = diffMin % 60;
+                if (h < 24) return m > 0 ? (h + '시간 ' + m + '분 전') : (h + '시간 전');
+                return Math.floor(h / 24) + '일 전';
+            }
+
+            function formatHHMMSS(ms) {
+                const totalSec = Math.max(0, Math.ceil(ms / 1000));
+                const h = Math.floor(totalSec / 3600);
+                const m = Math.floor((totalSec % 3600) / 60);
+                const s = totalSec % 60;
+                return pad2(h) + ':' + pad2(m) + ':' + pad2(s);
+            }
+
+            function formatHHMMRemaining(ms) {
+                const totalMin = Math.max(1, Math.ceil(ms / 60000));
+                const h = Math.floor(totalMin / 60);
+                const m = totalMin % 60;
+                return pad2(h) + ':' + pad2(m);
+            }
+
+            function toDatetimeLocalValue(ts) {
+                const d = new Date(ts);
+                return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate())
+                    + 'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+            }
+
+            function escapeHtml(str) {
+                return String(str == null ? '' : str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function getActiveProfile() {
+                return state.profiles.find(p => p.id === state.activeProfileId) || state.profiles[0];
+            }
+
+            function getCurrentMember() {
+                return state.members.find(m => m.id === state.currentMemberId) || state.members[0];
+            }
+
+            function closeModal(id) {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            }
+
+            function openConfirmModal(title, message, onConfirm) {
+                document.getElementById('confirm-title').textContent = title || '확인';
+                document.getElementById('confirm-message').textContent = message || '';
+                confirmCallback = typeof onConfirm === 'function' ? onConfirm : null;
+                document.getElementById('confirm-ok-btn').onclick = function () {
+                    const cb = confirmCallback;
+                    confirmCallback = null;
+                    closeModal('modal-confirm');
+                    if (cb) cb();
+                };
+                document.getElementById('modal-confirm').classList.remove('hidden');
+            }
+
+            function showToast(msg, showUndo) {
+                const toast = document.getElementById('toast');
+                const msgEl = document.getElementById('toast-msg');
+                const undoBtn = document.getElementById('toast-undo-btn');
+                if (!toast || !msgEl) return;
+                msgEl.textContent = msg;
+                if (undoBtn) undoBtn.classList.toggle('hidden', !showUndo);
+                toast.classList.add('show');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, showUndo ? 4500 : 2600);
+            }
+
+            function copyToClipboard(text) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.top = '-9999px';
+                    ta.style.left = '-9999px';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    ta.setSelectionRange(0, ta.value.length);
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                } catch (e) {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(text).catch(() => {});
+                    }
+                }
+            }
+
+            // ============================================================
+            // 3. 5단계 체온 등급 및 친절한 대처 가이드 (정상 체온 제외)
+            // ============================================================
+            function getTempGrade(val) {
+                const v = Number(val);
+                if (v < 36.0) {
+                    return {
+                        label: '저체온',
+                        badgeClass: 'badge-hypo',
+                        colorVar: 'var(--temp-hypo)',
+                        bgVar: 'var(--temp-hypo-bg)',
+                        borderVar: 'var(--temp-hypo-border)',
+                        headline: '체온이 평소보다 낮아요. 따뜻하게 보온해주세요',
+                        tips: [
+                            '젖은 옷은 바로 갈아입히고 얇은 담요로 체온을 유지해주세요',
+                            '미지근한 물이나 따뜻한 음료를 조금씩 섭취하도록 도와주세요',
+                            '떨림이나 처짐이 계속되면 15~30분 뒤 다시 측정하고 진료를 고려하세요'
+                        ]
+                    };
+                }
+                if (v < 37.5) {
+                    return {
+                        label: '정상',
+                        badgeClass: 'badge-normal',
+                        colorVar: 'var(--temp-normal)',
+                        bgVar: 'var(--temp-normal-bg)',
+                        borderVar: 'var(--temp-normal-border)',
+                        headline: '정상 체온이에요. 편안하게 컨디션을 지켜봐 주세요',
+                        tips: []
+                    };
+                }
+                if (v < 38.0) {
+                    return {
+                        label: '미열',
+                        badgeClass: 'badge-mild',
+                        colorVar: 'var(--temp-mild)',
+                        bgVar: 'var(--temp-mild-bg)',
+                        borderVar: 'var(--temp-mild-border)',
+                        headline: '약간의 미열이 있어요. 30분 뒤 다시 측정해주세요',
+                        tips: [
+                            '옷을 한 겹 가볍게 입히고 실내 온도를 쾌적하게 유지해주세요',
+                            '탈수를 막기 위해 미지근한 물이나 이온음료를 자주 마시게 해주세요',
+                            '무리한 활동은 피하고 충분히 쉬면서 열이 더 오르는지 살펴보세요'
+                        ]
+                    };
+                }
+                if (v < 39.0) {
+                    return {
+                        label: '발열',
+                        badgeClass: 'badge-fever',
+                        colorVar: 'var(--temp-fever)',
+                        bgVar: 'var(--temp-fever-bg)',
+                        borderVar: 'var(--temp-fever-border)',
+                        headline: '열이 오르고 있어요. 30분 뒤 다시 측정해주세요',
+                        tips: [
+                            '옷을 가볍게 입히고 방안을 시원하게 환기해주세요',
+                            '미온수로 몸을 닦기보다는 미지근한 물을 자주 먹여주세요',
+                            '아이나 가족이 처지거나 힘들어하면 해열제 복용을 고려하세요'
+                        ]
+                    };
+                }
+                return {
+                    label: '고열',
+                    badgeClass: 'badge-high',
+                    colorVar: 'var(--temp-high)',
+                    bgVar: 'var(--temp-high-bg)',
+                    borderVar: 'var(--temp-high-border)',
+                    headline: '고열 상태예요. 해열제 복용과 세심한 관찰이 필요해요',
+                    tips: [
+                        '체중·연령에 맞는 해열제를 복용하고 1시간 뒤 체온 변화를 확인하세요',
+                        '수분을 자주 보충하고 경련·호흡곤란·의식 저하가 없는지 살펴보세요',
+                        '해열제 복용 후에도 열이 떨어지지 않으면 병원 진료를 권장합니다'
+                    ]
+                };
+            }
+
+            // ============================================================
+            // 4. 전체 렌더링 & 네비게이션 (가족 홈 <-> 상세 케어)
+            // ============================================================
+            function renderAll() {
+                const isHome = currentView === 'home';
+                document.getElementById('page-home').classList.toggle('hidden', !isHome);
+                document.getElementById('page-detail').classList.toggle('hidden', isHome);
+
+                if (isHome) {
+                    renderHomeView();
+                } else {
+                    renderDetailHeader();
+                    renderMainTabs();
+                    renderHeroTempCard();
+                    renderCrossDosingCard();
+                    renderChart();
+                    renderTimeline();
+                    renderRegularView();
+                }
+            }
+
+            function navigateToHome() {
+                currentView = 'home';
+                openSwipeId = null;
+                document.getElementById('detail-quick-switch').classList.add('hidden');
+                renderAll();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function openMemberDetail(profileId) {
+                if (profileId) state.activeProfileId = profileId;
+                currentView = 'detail';
+                openSwipeId = null;
+                document.getElementById('detail-quick-switch').classList.add('hidden');
+                persistState();
+                renderAll();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function applyDarkMode() {
+                const isDark = Boolean(state.darkMode);
+                document.documentElement.classList.toggle('dark', isDark);
+                const icon = isDark ? '☀️' : '🌙';
+                const btnDetail = document.getElementById('btn-dark-toggle');
+                const btnHome = document.getElementById('btn-dark-toggle-home');
+                if (btnDetail) btnDetail.textContent = icon;
+                if (btnHome) btnHome.textContent = icon;
+
+                // PWA 상단 상태바 컬러 동기화
+                const themeMeta = document.getElementById('meta-theme-color');
+                if (themeMeta) themeMeta.setAttribute('content', isDark ? '#1C1917' : '#FAF5EE');
+                const appleBar = document.getElementById('meta-apple-status-bar');
+                if (appleBar) appleBar.setAttribute('content', isDark ? 'black-translucent' : 'default');
+            }
+
+            function toggleDarkMode() {
+                state.darkMode = !state.darkMode;
+                applyDarkMode();
+                persistState();
+                if (currentView === 'detail') renderChart();
+            }
+
+            function renderHomeView() {
+                const grid = document.getElementById('home-member-grid');
+                const cardsHtml = state.profiles.map(p => {
+                    const emoji = p.avatar || getDefaultAvatar(p.ageGroup);
+                    const lastTemp = state.records
+                        .filter(r => r.profileId === p.id && r.type === 'temp')
+                        .sort((a, b) => b.timestamp - a.timestamp)[0];
+                    const pendingMeds = getTodayRegularItems(p.id).filter(i => !i.isTaken).length;
+
+                    let tempHtml = '<span style="font-size:12px; color:var(--text-muted); font-weight:600;">최근 체온 없음</span>';
+                    if (lastTemp) {
+                        const g = getTempGrade(lastTemp.value);
+                        tempHtml = '<div class="member-temp-row">'
+                            + '<span class="member-temp-val" style="color:' + g.colorVar + ';">' + Number(lastTemp.value).toFixed(1) + '°C</span>'
+                            + '<span class="grade-badge mini ' + g.badgeClass + '">' + g.label + '</span>'
+                            + '</div>';
+                    }
+
+                    const medBadgeHtml = pendingMeds > 0
+                        ? '<span class="member-med-pill">💊 오늘 남은 약 ' + pendingMeds + '건</span>'
+                        : '';
+
+                    return '<div class="member-card" onclick="openMemberDetail(\'' + p.id + '\')">'
+                        + '<div class="member-card-top">'
+                        + '<div class="member-card-avatar">' + emoji + '</div>'
+                        + '<button type="button" class="member-card-edit" onclick="event.stopPropagation(); openProfileModal(\'' + p.id + '\')" aria-label="구성원 수정">✎</button>'
+                        + '</div>'
+                        + '<div class="member-card-name-row">'
+                        + '<span class="member-card-name">' + escapeHtml(p.name) + '</span>'
+                        + '<span class="age-pill">' + getAgeLabel(p.ageGroup) + '</span>'
+                        + '</div>'
+                        + '<div class="member-card-status">' + tempHtml + medBadgeHtml + '</div>'
+                        + '</div>';
+                }).join('');
+
+                grid.innerHTML = cardsHtml
+                    + '<button type="button" class="member-card-add" onclick="openProfileModal()">'
+                    + '<span class="member-add-plus">+</span>'
+                    + '<span>구성원 추가</span>'
+                    + '</button>';
+
+                updateInviteCodeUI();
+                document.getElementById('home-caregiver-chips').innerHTML = state.members.map(m =>
+                    '<button type="button" class="member-chip ' + (m.id === state.currentMemberId ? 'active' : '') + '" onclick="selectCurrentMember(\'' + m.id + '\')">' + escapeHtml(m.name) + '</button>'
+                ).join('');
+            }
+
+            function updateInviteCodeUI() {
+                const code = (state.familyGroup && state.familyGroup.inviteCode) || 'BDM-0000';
+                const modalCodeEl = document.getElementById('invite-modal-code');
+                if (modalCodeEl) modalCodeEl.textContent = code;
+            }
+
+            function openInviteModal() {
+                if (!state.familyGroup) state.familyGroup = { id: 'fam_default', name: '우리 가족', inviteCode: generateInviteCode() };
+                if (!state.familyGroup.inviteCode) {
+                    state.familyGroup.inviteCode = generateInviteCode();
+                    persistState();
+                }
+                updateInviteCodeUI();
+                document.getElementById('modal-invite').classList.remove('hidden');
+            }
+
+            function buildFamilyInviteText() {
+                const code = (state.familyGroup && state.familyGroup.inviteCode) || generateInviteCode();
+                const token = 'FTC2:' + encodeB64(JSON.stringify(state)) + ':END';
+                const text = '[bodeum 가족 초대]\n가족 고유 코드: ' + code + '\n\n아래 공유 코드를 bodeum 홈 화면의 [초대 코드로 합류 / 기록 병합]에 붙여넣어 주세요.\n' + token;
+                return { code, text };
+            }
+
+            function shareFamilyInvite() {
+                const { code, text } = buildFamilyInviteText();
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'bodeum 가족 초대 (' + code + ')',
+                        text: text
+                    }).then(() => {
+                        showToast('가족 초대 코드를 공유했어요');
+                    }).catch(err => {
+                        if (err && err.name === 'AbortError') return;
+                        copyToClipboard(text);
+                        showToast('가족 고유 코드(' + code + ')와 기록이 복사되었어요');
+                    });
+                } else {
+                    copyToClipboard(text);
+                    showToast('가족 고유 코드(' + code + ')와 기록이 복사되었어요');
+                }
+            }
+
+            function renderDetailHeader() {
+                const p = getActiveProfile();
+                document.getElementById('detail-member-emoji').textContent = p.avatar || getDefaultAvatar(p.ageGroup);
+                document.getElementById('detail-member-name').textContent = p.name;
+                document.getElementById('detail-quick-switch').innerHTML = state.profiles.map(prof => {
+                    const active = prof.id === state.activeProfileId;
+                    return '<button type="button" class="member-chip ' + (active ? 'active' : '') + '" onclick="selectProfile(\'' + prof.id + '\')">'
+                        + (prof.avatar || getDefaultAvatar(prof.ageGroup)) + ' ' + escapeHtml(prof.name)
+                        + '</button>';
+                }).join('') + '<button type="button" class="member-chip" onclick="openProfileModal(\'' + p.id + '\')">✎ 수정</button>';
+            }
+
+            function toggleDetailQuickSwitch() {
+                document.getElementById('detail-quick-switch').classList.toggle('hidden');
+            }
+
+            function regenerateFamilyCode() {
+                if (!state.familyGroup) state.familyGroup = { id: 'fam_default', name: '우리 가족' };
+                state.familyGroup.inviteCode = generateInviteCode();
+                persistState();
+                updateInviteCodeUI();
+                showToast('새 가족 고유 코드(' + state.familyGroup.inviteCode + ')가 발급되었어요');
+            }
+
+            function copyFamilyInviteBundle() {
+                const { code, text } = buildFamilyInviteText();
+                copyToClipboard(text);
+                showToast('가족 고유 코드(' + code + ')와 기록이 복사되었어요');
+            }
+
+            function toggleHomeJoinPanel() {
+                const panel = document.getElementById('home-join-panel');
+                panel.classList.toggle('hidden');
+                if (!panel.classList.contains('hidden')) {
+                    document.getElementById('home-join-input').focus();
+                }
+            }
+
+            function importFamilyFromHome() {
+                const input = document.getElementById('home-join-input');
+                const raw = input.value.trim();
+                if (!raw) { showToast('초대·공유 코드를 붙여넣어 주세요'); return; }
+                try {
+                    const m = raw.match(/FTC2:([A-Za-z0-9+/=]+):END/);
+                    const parsed = JSON.parse(m ? decodeB64(m[1]) : raw);
+                    state = mergeStates(state, parsed.data || parsed);
+                    if (parsed.familyGroup && parsed.familyGroup.inviteCode) {
+                        state.familyGroup.inviteCode = parsed.familyGroup.inviteCode;
+                    }
+                    persistState();
+                    input.value = '';
+                    document.getElementById('home-join-panel').classList.add('hidden');
+                    renderAll();
+                    showToast('가족 기록이 중복 없이 병합되었어요');
+                } catch (e) {
+                    showToast('올바른 공유 코드(FTC2:...)가 아닙니다');
+                }
+            }
+
+            function toggleHomeAddCaregiver() {
+                const row = document.getElementById('home-add-caregiver-row');
+                row.classList.toggle('hidden');
+                if (!row.classList.contains('hidden')) {
+                    document.getElementById('home-new-caregiver-input').focus();
+                }
+            }
+
+            function addCaregiverFromHome() {
+                const input = document.getElementById('home-new-caregiver-input');
+                const name = input.value.trim();
+                if (!name) return;
+                const newMem = { id: 'mem_' + Date.now(), name: name, role: 'member', createdAt: Date.now() };
+                state.members.push(newMem);
+                state.currentMemberId = newMem.id;
+                input.value = '';
+                document.getElementById('home-add-caregiver-row').classList.add('hidden');
+                persistState();
+                renderHomeView();
+                showToast(name + '님이 기록자로 추가되었어요');
+            }
+
+            function selectProfile(id) {
+                state.activeProfileId = id;
+                openSwipeId = null;
+                document.getElementById('detail-quick-switch').classList.add('hidden');
+                persistState();
+                renderAll();
+            }
+
+            function switchMainTab(tab) {
+                state.activeMainTab = tab;
+                persistState();
+                renderMainTabs();
+                if (tab === 'fever') renderChart();
+                else renderRegularView();
+            }
+
+            function renderMainTabs() {
+                const isFever = state.activeMainTab !== 'regular';
+                document.getElementById('tab-fever').className = 'pill-tab-btn' + (isFever ? ' active-fever' : '');
+                document.getElementById('tab-regular').className = 'pill-tab-btn' + (!isFever ? ' active-regular' : '');
+                document.getElementById('view-fever').classList.toggle('hidden', !isFever);
+                document.getElementById('view-regular').classList.toggle('hidden', isFever);
+                document.getElementById('dock-fever').classList.toggle('hidden', !isFever);
+                document.getElementById('dock-regular').classList.toggle('hidden', isFever);
+                updateRegularPendingBadge();
+            }
+
+            function getProfileRecords() {
+                return state.records.filter(r => r.profileId === state.activeProfileId).sort((a, b) => b.timestamp - a.timestamp);
+            }
+
+            // ============================================================
+            // 5. 히어로 체온 카드 + 친절한 대처 가이드
+            // ============================================================
+            function renderHeroTempCard() {
+                const card = document.getElementById('hero-temp-card');
+                const lastTemp = getProfileRecords().find(r => r.type === 'temp');
+                if (!lastTemp) {
+                    card.innerHTML = '<div class="hero-temp-top"><span class="hero-temp-num" style="color:var(--text-muted);">--.-°C</span><span class="grade-badge" style="background:var(--bg-surface); color:var(--text-muted);">기록 없음</span></div>'
+                        + '<p class="hero-headline" style="color:var(--text-secondary);">하단 버튼으로 첫 체온을 기록해보세요</p>';
+                    return;
+                }
+
+                const v = Number(lastTemp.value);
+                const grade = getTempGrade(v);
+                let careHtml = '';
+                if (grade.tips && grade.tips.length) {
+                    careHtml = '<div class="care-tips-box">'
+                        + '<ul class="care-tips-list">' + grade.tips.map(t => '<li>' + escapeHtml(t) + '</li>').join('') + '</ul>'
+                        + '<p class="care-disclaimer">일반 참고 안내이며, 증상이 심하거나 생후 3개월 미만 영아는 즉시 진료를 받으세요.</p>'
+                        + '</div>';
+                }
+
+                card.innerHTML = '<div class="hero-temp-top">'
+                    + '<span class="hero-temp-num" style="color:' + grade.colorVar + ';">' + v.toFixed(1) + '°C</span>'
+                    + '<span class="grade-badge ' + grade.badgeClass + '">' + grade.label + '</span>'
+                    + '</div>'
+                    + '<p class="hero-headline">' + escapeHtml(grade.headline) + '</p>'
+                    + careHtml
+                    + '<div class="hero-time-meta">' + formatElapsed(lastTemp.timestamp) + ' (' + formatTimeHM(lastTemp.timestamp) + ')</div>';
+            }
+
+            // ============================================================
+            // 6. 정돈된 해열제 교차 복용 카드 (실시간 카운트다운 + 원형 SVG 링)
+            // ============================================================
+            function renderCrossDosingCard() {
+                const card = document.getElementById('cross-dosing-card');
+                const recs = getProfileRecords();
+                const now = Date.now();
+                const lastMed = recs.find(r => r.type === 'med');
+                const lastAceta = recs.find(r => r.type === 'med' && r.category === 'acetaminophen');
+                const lastNsaid = recs.find(r => r.type === 'med' && (r.category === 'ibuprofen' || r.category === 'dexibuprofen'));
+
+                const crossMinMs = lastMed ? lastMed.timestamp + 2 * 3600000 : 0;
+                const acetaNext = Math.max(lastAceta ? lastAceta.timestamp + 4 * 3600000 : 0, (lastMed && lastMed.category !== 'acetaminophen') ? crossMinMs : 0);
+                const nsaidNext = Math.max(lastNsaid ? lastNsaid.timestamp + 6 * 3600000 : 0, (lastMed && lastMed.category === 'acetaminophen') ? crossMinMs : 0);
+
+                const nextPossibleMs = lastMed ? Math.min(acetaNext || now, nsaidNext || now) : 0;
+                const remainingMs = Math.max(0, nextPossibleMs - now);
+                const isAnyReady = !lastMed || remainingMs <= 0;
+
+                let progress = 1;
+                if (lastMed && remainingMs > 0) {
+                    const totalWait = Math.max(1, nextPossibleMs - lastMed.timestamp);
+                    progress = Math.max(0.06, Math.min(1, 1 - (remainingMs / totalWait)));
+                }
+                const r = 27;
+                const circ = 2 * Math.PI * r;
+                const dashOffset = circ * (1 - progress);
+
+                const acetaReady = !acetaNext || now >= acetaNext;
+                const nsaidReady = !nsaidNext || now >= nsaidNext;
+
+                const acetaStatus = acetaReady
+                    ? '<span class="cross-line-status ready">즉시 복용 가능 ✓</span>'
+                    : '<span class="cross-line-status">다음 가능 ' + formatHHMMRemaining(acetaNext - now) + ' 남음' + (lastAceta ? ' (' + formatTimeHM(lastAceta.timestamp) + ' 복용)' : '') + '</span>';
+
+                const nsaidStatus = nsaidReady
+                    ? '<span class="cross-line-status ready">즉시 복용 가능 ✓</span>'
+                    : '<span class="cross-line-status">다음 가능 ' + formatHHMMRemaining(nsaidNext - now) + ' 남음' + (lastNsaid ? ' (' + formatTimeHM(lastNsaid.timestamp) + ' 복용)' : '') + '</span>';
+
+                card.innerHTML = '<div class="cross-top">'
+                    + '<div class="cross-left">'
+                    + '<h2 class="card-title">해열제 교차 복용</h2>'
+                    + '<span class="cross-sub">' + (isAnyReady ? '교차 복용 대기 완료' : '다음 복용 가능까지') + '</span>'
+                    + '<div class="cross-timer ' + (isAnyReady ? 'ready' : '') + '">' + (isAnyReady ? '즉시 복용 가능 ✓' : formatHHMMSS(remainingMs)) + '</div>'
+                    + '</div>'
+                    + '<div class="cross-ring-wrap">'
+                    + '<svg width="68" height="68" viewBox="0 0 68 68">'
+                    + '<circle cx="34" cy="34" r="' + r + '" fill="none" stroke="var(--peach-bg)" stroke-width="7" />'
+                    + '<circle cx="34" cy="34" r="' + r + '" fill="none" stroke="' + (isAnyReady ? 'var(--sage)' : 'var(--coral)') + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + dashOffset.toFixed(1) + '" transform="rotate(-90 34 34)" />'
+                    + '</svg>'
+                    + '</div>'
+                    + '</div>'
+                    + '<div class="cross-divider"></div>'
+                    + '<div class="cross-lines">'
+                    + '<div class="cross-line"><span class="cross-line-name">A: 아세트아미노펜</span>' + acetaStatus + '</div>'
+                    + '<div class="cross-line"><span class="cross-line-name">B: 이부프로펜 · 덱시부프로펜</span>' + nsaidStatus + '</div>'
+                    + '</div>'
+                    + '<p class="cross-note">이부프로펜과 덱시부프로펜은 동일 계열(NSAIDs)로 교차복용 불가</p>';
+            }
+
+            // ============================================================
+            // 7. 오늘의 체온 변화 부드러운 곡선 SVG 차트
+            // ============================================================
+            function buildSmoothPath(pts) {
+                if (pts.length === 0) return '';
+                if (pts.length === 1) return 'M ' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+                let d = 'M ' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+                for (let i = 0; i < pts.length - 1; i++) {
+                    const p0 = pts[i === 0 ? i : i - 1];
+                    const p1 = pts[i];
+                    const p2 = pts[i + 1];
+                    const p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+                    const cp1x = p1.x + (p2.x - p0.x) / 6;
+                    const cp1y = p1.y + (p2.y - p0.y) / 6;
+                    const cp2x = p2.x - (p3.x - p1.x) / 6;
+                    const cp2y = p2.y - (p3.y - p1.y) / 6;
+                    d += ' C ' + cp1x.toFixed(1) + ' ' + cp1y.toFixed(1) + ', ' + cp2x.toFixed(1) + ' ' + cp2y.toFixed(1) + ', ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+                }
+                return d;
+            }
+
+            function renderChart() {
+                const container = document.getElementById('chart-container');
+                document.getElementById('chart-tooltip').classList.add('hidden');
+                const cutoff = Date.now() - 24 * 3600000;
+                const recs = getProfileRecords().filter(r => r.timestamp >= cutoff).sort((a, b) => a.timestamp - b.timestamp);
+                const temps = recs.filter(r => r.type === 'temp');
+                const meds = recs.filter(r => r.type === 'med');
+
+                if (temps.length === 0) {
+                    container.innerHTML = '<div class="empty-box">최근 24시간 체온 기록이 없어요.<br>체온을 기록하면 변화 곡선이 그려집니다.</div>';
+                    return;
+                }
+
+                const W = 400, H = 165, padL = 36, padR = 18, padT = 22, padB = 26;
+                const minT = Math.min(36.2, ...temps.map(t => Number(t.value) - 0.4));
+                const maxT = Math.max(39.0, ...temps.map(t => Number(t.value) + 0.4));
+                const minTs = Math.min(...recs.map(r => r.timestamp));
+                const maxTs = Math.max(...recs.map(r => r.timestamp), minTs + 60000);
+
+                const xOf = ts => padL + ((ts - minTs) / (maxTs - minTs)) * (W - padL - padR);
+                const yOf = v => padT + ((maxT - v) / (maxT - minT)) * (H - padT - padB);
+
+                const pts = temps.map(t => ({ x: xOf(t.timestamp), y: yOf(Number(t.value)), rec: t }));
+                const lineD = buildSmoothPath(pts);
+                const areaD = pts.length > 1
+                    ? lineD + ' L ' + pts[pts.length - 1].x.toFixed(1) + ' ' + (H - padB) + ' L ' + pts[0].x.toFixed(1) + ' ' + (H - padB) + ' Z'
+                    : '';
+
+                const y380 = yOf(38.0);
+                const medMarks = meds.map(m => {
+                    const x = xOf(m.timestamp).toFixed(1);
+                    return '<line x1="' + x + '" y1="' + padT + '" x2="' + x + '" y2="' + (H - padB) + '" stroke="var(--sage)" stroke-width="1.5" stroke-dasharray="3,3" opacity="0.7" />'
+                        + '<circle cx="' + x + '" cy="' + (padT + 4) + '" r="4.5" fill="var(--sage)" onclick="showChartDetail(\'med\',\'' + m.id + '\')" style="cursor:pointer;" />';
+                }).join('');
+
+                const dots = pts.map((p, idx) => {
+                    const grade = getTempGrade(p.rec.value);
+                    const showLabel = idx === pts.length - 1 || Number(p.rec.value) >= 38.5;
+                    return (showLabel ? '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 10).toFixed(1) + '" font-size="10" font-weight="800" fill="' + grade.colorVar + '" text-anchor="middle">' + Number(p.rec.value).toFixed(1) + '°</text>' : '')
+                        + '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="5.5" fill="' + grade.colorVar + '" stroke="var(--bg-card)" stroke-width="2.2" onclick="showChartDetail(\'temp\',\'' + p.rec.id + '\')" style="cursor:pointer;" />';
+                }).join('');
+
+                container.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="auto" style="display:block;">'
+                    + '<defs>'
+                    + '<linearGradient id="warmLineGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--sage)" /><stop offset="100%" stop-color="var(--coral)" /></linearGradient>'
+                    + '<linearGradient id="warmAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="var(--coral)" stop-opacity="0.22" /><stop offset="100%" stop-color="var(--sage)" stop-opacity="0.01" /></linearGradient>'
+                    + '</defs>'
+                    + '<line x1="' + padL + '" y1="' + y380.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y380.toFixed(1) + '" stroke="var(--coral)" stroke-width="1.2" stroke-dasharray="4,4" opacity="0.55" />'
+                    + '<text x="4" y="' + (y380 + 3).toFixed(1) + '" font-size="9" font-weight="700" fill="var(--coral)">38.0°</text>'
+                    + (areaD ? '<path d="' + areaD + '" fill="url(#warmAreaGrad)" />' : '')
+                    + medMarks
+                    + '<path d="' + lineD + '" fill="none" stroke="url(#warmLineGrad)" stroke-width="2.8" stroke-linecap="round" />'
+                    + dots
+                    + '<text x="' + padL + '" y="' + (H - 6) + '" font-size="10" font-weight="600" fill="var(--text-muted)">' + formatTimeHM(minTs) + '</text>'
+                    + '<text x="' + (W - padR) + '" y="' + (H - 6) + '" font-size="10" font-weight="600" fill="var(--text-muted)" text-anchor="end">' + formatTimeHM(maxTs) + '</text>'
+                    + '</svg>';
+            }
+
+            function showChartDetail(type, id) {
+                const rec = state.records.find(r => r.id === id);
+                if (!rec) return;
+                const tip = document.getElementById('chart-tooltip');
+                if (type === 'temp') {
+                    const grade = getTempGrade(rec.value);
+                    tip.innerHTML = '<span>🌡️ <strong style="color:' + grade.colorVar + ';">' + Number(rec.value).toFixed(1) + '°C</strong> <span class="grade-badge mini ' + grade.badgeClass + '">' + grade.label + '</span></span>'
+                        + '<span style="color:var(--text-muted);">' + formatTimeHM(rec.timestamp) + '</span>';
+                } else {
+                    const name = MED_META[rec.category] ? MED_META[rec.category].name : '해열제';
+                    tip.innerHTML = '<span>💊 <strong>' + name + '</strong> ' + escapeHtml(rec.dosage || '') + '</span>'
+                        + '<span style="color:var(--text-muted);">' + formatTimeHM(rec.timestamp) + '</span>';
+                }
+                tip.classList.remove('hidden');
+            }
+
+            // ============================================================
+            // 8. 타임라인 & 좌->우 스와이프 삭제 + 실행 취소
+            // ============================================================
+            function renderTimeline() {
+                const container = document.getElementById('timeline-container');
+                const recs = getProfileRecords();
+                if (recs.length === 0) {
+                    container.innerHTML = '<div class="empty-box">아직 기록이 없어요.<br>하단 버튼으로 체온이나 해열제를 기록해보세요.</div>';
+                    return;
+                }
+
+                container.innerHTML = recs.map(r => {
+                    const isTemp = r.type === 'temp';
+                    const isOpen = openSwipeId === r.id;
+                    let dotColor = 'var(--coral)';
+                    let bodyHtml = '';
+
+                    if (isTemp) {
+                        const grade = getTempGrade(r.value);
+                        dotColor = grade.colorVar;
+                        const syms = r.symptoms && r.symptoms.length ? '<div class="tl-sub">' + r.symptoms.map(escapeHtml).join(' · ') + '</div>' : '';
+                        bodyHtml = '<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">'
+                            + '<span>체온 측정 <strong style="color:' + grade.colorVar + ';">' + Number(r.value).toFixed(1) + '°C</strong></span>'
+                            + '<span class="grade-badge mini ' + grade.badgeClass + '">' + grade.label + '</span>'
+                            + '</div>' + syms;
+                    } else {
+                        dotColor = 'var(--sage)';
+                        const medName = MED_META[r.category] ? MED_META[r.category].name : '해열제';
+                        const doseStr = r.dosage ? ' ' + escapeHtml(r.dosage) : '';
+                        bodyHtml = '<span class="tl-med-pill">해열제 복용 (' + medName + doseStr + ')</span>'
+                            + (r.memo ? '<div class="tl-sub">' + escapeHtml(r.memo) + '</div>' : '');
+                    }
+
+                    return '<div class="swipe-wrap" id="wrap-' + r.id + '">'
+                        + '<button type="button" class="swipe-del-btn" onclick="deleteRecordWithSwipe(\'' + r.id + '\')"><span>🗑️</span><span>삭제</span></button>'
+                        + '<div class="swipe-row" data-rec-id="' + r.id + '" style="transform:translateX(' + (isOpen ? 84 : 0) + 'px);">'
+                        + '<span class="tl-time">' + formatTimeHM(r.timestamp) + '</span>'
+                        + '<span class="tl-dot" style="background-color:' + dotColor + ';"></span>'
+                        + '<div class="tl-body">' + bodyHtml + '</div>'
+                        + '</div></div>';
+                }).join('');
+
+                attachSwipeHandlers();
+            }
+
+            function attachSwipeHandlers() {
+                document.querySelectorAll('.swipe-row').forEach(row => {
+                    const id = row.dataset.recId;
+                    let startX = 0, startY = 0, baseOffset = 0, dragging = false, horiz = false;
+
+                    const onStart = (x, y) => {
+                        if (openSwipeId && openSwipeId !== id) {
+                            const prev = document.querySelector('.swipe-row[data-rec-id="' + openSwipeId + '"]');
+                            if (prev) prev.style.transform = 'translateX(0px)';
+                            openSwipeId = null;
+                        }
+                        startX = x; startY = y;
+                        baseOffset = openSwipeId === id ? 84 : 0;
+                        dragging = true; horiz = false;
+                    };
+
+                    const onMove = (x, y, e) => {
+                        if (!dragging) return;
+                        const dx = x - startX, dy = y - startY;
+                        if (!horiz) {
+                            if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) { dragging = false; return; }
+                            if (Math.abs(dx) > 8) { horiz = true; isSwiping = true; row.classList.add('dragging'); }
+                        }
+                        if (horiz) {
+                            if (e && e.cancelable) e.preventDefault();
+                            const nx = Math.max(0, Math.min(92, baseOffset + dx));
+                            row.style.transform = 'translateX(' + nx + 'px)';
+                        }
+                    };
+
+                    const onEnd = (x) => {
+                        if (!dragging) return;
+                        dragging = false;
+                        row.classList.remove('dragging');
+                        if (horiz) {
+                            const finalX = Math.max(0, Math.min(92, baseOffset + (x - startX)));
+                            if (finalX >= 40) { row.style.transform = 'translateX(84px)'; openSwipeId = id; }
+                            else { row.style.transform = 'translateX(0px)'; if (openSwipeId === id) openSwipeId = null; }
+                            setTimeout(() => { isSwiping = false; }, 50);
+                        }
+                    };
+
+                    row.addEventListener('touchstart', e => onStart(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+                    row.addEventListener('touchmove', e => onMove(e.touches[0].clientX, e.touches[0].clientY, e), { passive: false });
+                    row.addEventListener('touchend', e => onEnd(e.changedTouches[0].clientX));
+
+                    row.addEventListener('mousedown', e => {
+                        if (e.button !== 0) return;
+                        onStart(e.clientX, e.clientY);
+                        const mm = ev => onMove(ev.clientX, ev.clientY, ev);
+                        const mu = ev => { onEnd(ev.clientX); window.removeEventListener('mousemove', mm); window.removeEventListener('mouseup', mu); };
+                        window.addEventListener('mousemove', mm);
+                        window.addEventListener('mouseup', mu);
+                    });
+                });
+            }
+
+            function deleteRecordWithSwipe(id) {
+                const rec = state.records.find(r => r.id === id);
+                if (!rec) return;
+                const wrap = document.getElementById('wrap-' + id);
+                if (wrap) wrap.classList.add('collapsing');
+                setTimeout(() => {
+                    state.records = state.records.filter(r => r.id !== id);
+                    state.deletedRecordIds[id] = Date.now();
+                    lastDeletedRecord = rec;
+                    openSwipeId = null;
+                    persistState();
+                    renderHeroTempCard();
+                    renderCrossDosingCard();
+                    renderChart();
+                    renderTimeline();
+                    showToast('기록이 삭제되었습니다', true);
+                }, 220);
+            }
+
+            function undoLastDelete() {
+                if (!lastDeletedRecord) return;
+                const rec = lastDeletedRecord;
+                lastDeletedRecord = null;
+                delete state.deletedRecordIds[rec.id];
+                rec.updatedAt = Date.now();
+                state.records.push(rec);
+                persistState();
+                renderHeroTempCard();
+                renderCrossDosingCard();
+                renderChart();
+                renderTimeline();
+                showToast('삭제된 기록을 복구했어요');
+            }
+
+            // ============================================================
+            // 9. 체온 & 해열제 입력 모달
+            // ============================================================
+            function openTempModal() {
+                modalState.tempValue = 38.2;
+                modalState.tempSymptoms = [];
+                setTempValue(38.2);
+                document.getElementById('temp-time-input').value = toDatetimeLocalValue(Date.now());
+                renderSymptomChips();
+                document.getElementById('modal-temp').classList.remove('hidden');
+            }
+
+            function setTempValue(val) {
+                const clamped = Math.max(35.0, Math.min(41.0, Math.round(val * 10) / 10));
+                modalState.tempValue = clamped;
+                const grade = getTempGrade(clamped);
+
+                const disp = document.getElementById('temp-modal-display');
+                const badge = document.getElementById('temp-modal-grade-badge');
+                const box = document.getElementById('temp-stepper-box');
+                const slider = document.getElementById('temp-slider');
+                const btn = document.getElementById('btn-save-temp');
+
+                disp.textContent = clamped.toFixed(1) + '°C';
+                disp.style.color = grade.colorVar;
+                badge.className = 'grade-badge ' + grade.badgeClass;
+                badge.textContent = grade.label;
+                box.style.backgroundColor = grade.bgVar;
+                box.style.borderColor = grade.borderVar;
+
+                slider.value = clamped.toFixed(1);
+                slider.style.setProperty('--slider-color', grade.colorVar);
+                const pct = ((clamped - 35.0) / 6.0) * 100;
+                slider.style.background = 'linear-gradient(to right, ' + grade.colorVar + ' 0%, ' + grade.colorVar + ' ' + pct.toFixed(1) + '%, var(--bg-surface) ' + pct.toFixed(1) + '%, var(--bg-surface) 100%)';
+
+                document.querySelectorAll('#temp-presets button').forEach(b => {
+                    const match = Math.abs(parseFloat(b.dataset.preset) - clamped) < 0.05;
+                    b.style.backgroundColor = match ? grade.bgVar : '';
+                    b.style.borderColor = match ? grade.borderVar : '';
+                    b.style.color = match ? grade.colorVar : '';
+                });
+                btn.style.backgroundColor = grade.colorVar;
+                btn.textContent = '체온 ' + clamped.toFixed(1) + '°C (' + grade.label + ') 저장하기';
+            }
+
+            function adjustTemp(d) { setTempValue(modalState.tempValue + d); }
+
+            function renderSymptomChips() {
+                document.getElementById('symptom-chips').innerHTML = SYMPTOM_OPTIONS.map(s => {
+                    const active = modalState.tempSymptoms.includes(s);
+                    return '<button type="button" class="select-chip ' + (active ? 'active-coral' : '') + '" onclick="toggleSymptom(\'' + s + '\')">' + s + '</button>';
+                }).join('');
+            }
+
+            function toggleSymptom(s) {
+                modalState.tempSymptoms = modalState.tempSymptoms.includes(s)
+                    ? modalState.tempSymptoms.filter(x => x !== s)
+                    : modalState.tempSymptoms.concat(s);
+                renderSymptomChips();
+            }
+
+            function setModalTimeOffset(kind, minusMin) {
+                document.getElementById(kind === 'temp' ? 'temp-time-input' : 'med-time-input').value = toDatetimeLocalValue(Date.now() - minusMin * 60000);
+            }
+
+            function saveTempRecord() {
+                const timeStr = document.getElementById('temp-time-input').value;
+                const ts = timeStr ? new Date(timeStr).getTime() : Date.now();
+                const now = Date.now();
+                state.records.push({
+                    id: 'rec_' + now + '_' + Math.random().toString(36).slice(2, 6),
+                    profileId: state.activeProfileId,
+                    type: 'temp',
+                    value: modalState.tempValue,
+                    symptoms: modalState.tempSymptoms.slice(),
+                    memo: '',
+                    timestamp: isNaN(ts) ? now : ts,
+                    recordedBy: getCurrentMember().name,
+                    updatedAt: now
+                });
+                persistState();
+                closeModal('modal-temp');
+                renderHeroTempCard();
+                renderChart();
+                renderTimeline();
+                showToast('체온 ' + modalState.tempValue.toFixed(1) + '°C 기록 완료');
+            }
+
+            function openMedModal() {
+                modalState.medCategory = 'acetaminophen';
+                selectMedCategory('acetaminophen');
+                document.getElementById('med-time-input').value = toDatetimeLocalValue(Date.now());
+                document.getElementById('med-dosage-input').value = '';
+                document.getElementById('med-memo-input').value = '';
+                renderMedDosageChips();
+                document.getElementById('modal-med').classList.remove('hidden');
+            }
+
+            function selectMedCategory(cat) {
+                modalState.medCategory = cat;
+                document.querySelectorAll('#med-category-list button').forEach(btn => {
+                    btn.classList.toggle('active-sage', btn.dataset.cat === cat);
+                });
+            }
+
+            function renderMedDosageChips() {
+                const ag = getActiveProfile().ageGroup;
+                const isLiquid = ag === 'infant' || ag === 'child';
+                document.getElementById('med-dosage-hint').textContent = isLiquid ? (getAgeLabel(ag) + ' · ml 단위') : '성인 · 정/포 단위';
+                const list = isLiquid ? ['2.5ml', '3ml', '4ml', '5ml', '6ml', '7.5ml', '10ml'] : ['1정', '2정', '1포', '500mg'];
+                document.getElementById('med-dosage-chips').innerHTML = list.map(d =>
+                    '<button type="button" class="select-chip" onclick="document.getElementById(\'med-dosage-input\').value=\'' + d + '\'">' + d + '</button>'
+                ).join('');
+            }
+
+            function saveMedRecord() {
+                const timeStr = document.getElementById('med-time-input').value;
+                const ts = timeStr ? new Date(timeStr).getTime() : Date.now();
+                const now = Date.now();
+                state.records.push({
+                    id: 'rec_' + now + '_' + Math.random().toString(36).slice(2, 6),
+                    profileId: state.activeProfileId,
+                    type: 'med',
+                    category: modalState.medCategory,
+                    dosage: document.getElementById('med-dosage-input').value.trim(),
+                    memo: document.getElementById('med-memo-input').value.trim(),
+                    timestamp: isNaN(ts) ? now : ts,
+                    recordedBy: getCurrentMember().name,
+                    updatedAt: now
+                });
+                persistState();
+                closeModal('modal-med');
+                renderCrossDosingCard();
+                renderChart();
+                renderTimeline();
+                showToast((MED_META[modalState.medCategory] ? MED_META[modalState.medCategory].name : '해열제') + ' 복용 기록 완료');
+            }
+
+            // ============================================================
+            // 10. 프로필 관리
+            // ============================================================
+            function renderProfileEmojiGrid() {
+                document.getElementById('profile-emoji-grid').innerHTML = AVATAR_OPTIONS.map(em =>
+                    '<button type="button" class="emoji-opt-btn ' + (modalState.profileAvatar === em ? 'active' : '') + '" onclick="selectProfileAvatar(\'' + em + '\')">' + em + '</button>'
+                ).join('');
+            }
+
+            function selectProfileAvatar(em) {
+                modalState.profileAvatar = em;
+                renderProfileEmojiGrid();
+            }
+
+            function openProfileModal(editId) {
+                modalState.editingProfileId = editId || null;
+                const p = editId ? state.profiles.find(x => x.id === editId) : null;
+                document.getElementById('profile-modal-title').textContent = p ? '구성원 수정' : '구성원 추가';
+                document.getElementById('profile-name-input').value = p ? p.name : '';
+                document.getElementById('profile-weight-input').value = p ? (p.weight || '') : '';
+                modalState.profileAvatar = p ? (p.avatar || getDefaultAvatar(p.ageGroup)) : '👶';
+                selectProfileAge(p ? p.ageGroup : 'infant', Boolean(p));
+                renderProfileEmojiGrid();
+                document.getElementById('btn-delete-profile').classList.toggle('hidden', !p || state.profiles.length <= 1);
+                document.getElementById('modal-profile').classList.remove('hidden');
+            }
+
+            function selectProfileAge(age, keepAvatar) {
+                modalState.profileAge = age;
+                if (!keepAvatar) {
+                    modalState.profileAvatar = getDefaultAvatar(age);
+                    renderProfileEmojiGrid();
+                }
+                document.getElementById('age-btn-infant').classList.toggle('active-coral', age === 'infant');
+                document.getElementById('age-btn-child').classList.toggle('active-coral', age === 'child');
+                document.getElementById('age-btn-adult').classList.toggle('active-coral', age === 'adult');
+            }
+
+            function saveProfile() {
+                const name = document.getElementById('profile-name-input').value.trim();
+                const weight = document.getElementById('profile-weight-input').value.trim();
+                if (!name) { showToast('이름을 입력해주세요'); return; }
+                if (modalState.editingProfileId) {
+                    const p = state.profiles.find(x => x.id === modalState.editingProfileId);
+                    if (p) { p.name = name; p.ageGroup = modalState.profileAge; p.avatar = modalState.profileAvatar; p.weight = weight; }
+                } else {
+                    const id = 'prof_' + Date.now();
+                    state.profiles.push({ id: id, name: name, ageGroup: modalState.profileAge, avatar: modalState.profileAvatar, weight: weight });
+                    state.activeProfileId = id;
+                }
+                persistState();
+                closeModal('modal-profile');
+                renderAll();
+                showToast('구성원이 저장되었습니다');
+            }
+
+            function deleteCurrentEditingProfile() {
+                if (state.profiles.length <= 1) return;
+                const p = state.profiles.find(x => x.id === modalState.editingProfileId);
+                if (!p) return;
+                openConfirmModal('프로필 삭제', "'" + p.name + "' 프로필을 삭제하시겠습니까?", () => {
+                    state.profiles = state.profiles.filter(x => x.id !== p.id);
+                    if (state.activeProfileId === p.id) state.activeProfileId = state.profiles[0].id;
+                    persistState();
+                    closeModal('modal-profile');
+                    renderAll();
+                    showToast('프로필이 삭제되었습니다');
+                });
+            }
+
+            // ============================================================
+            // 11. 정기 약·주사 탭 & 가족 크로스체크 & .ics 알람
+            // ============================================================
+            function isMedScheduledForDate(med, dateObj) {
+                if (!med.active) return false;
+                if (med.scheduleType === 'daily') return true;
+                if (med.scheduleType === 'weekly') return Array.isArray(med.daysOfWeek) && med.daysOfWeek.includes(dateObj.getDay());
+                if (med.scheduleType === 'interval') {
+                    const interval = Math.max(1, parseInt(med.intervalDays, 10) || 2);
+                    const start = med.startDate ? new Date(med.startDate + 'T00:00:00') : new Date();
+                    const target = new Date(getTodayDateStr(dateObj) + 'T00:00:00');
+                    const diff = Math.floor((target - start) / 86400000);
+                    return diff >= 0 && diff % interval === 0;
+                }
+                return true;
+            }
+
+            function getTodayRegularItems(profileId) {
+                const now = new Date();
+                const dateStr = getTodayDateStr(now);
+                const nowHHMM = getCurrentTimeHHMM(now);
+                const items = [];
+                state.regularMeds.filter(m => m.profileId === profileId && isMedScheduledForDate(m, now)).forEach(med => {
+                    (med.times || ['08:00']).forEach(time => {
+                        const logKey = dateStr + '__' + med.id + '__' + time;
+                        const log = state.regularLogs[logKey] || null;
+                        const isTaken = Boolean(log && log.taken);
+                        items.push({ med, dateStr, scheduledTime: time, logKey, log, isTaken, isOverdue: !isTaken && time < nowHHMM });
+                    });
+                });
+                items.sort((a, b) => (a.isOverdue !== b.isOverdue ? (a.isOverdue ? -1 : 1) : (a.isTaken !== b.isTaken ? (a.isTaken ? 1 : -1) : a.scheduledTime.localeCompare(b.scheduledTime))));
+                return items;
+            }
+
+            function updateRegularPendingBadge() {
+                const pending = getTodayRegularItems(state.activeProfileId).filter(i => !i.isTaken).length;
+                const badge = document.getElementById('regular-pending-badge');
+                badge.textContent = String(pending);
+                badge.classList.toggle('hidden', pending === 0);
+            }
+
+            function renderRegularView() {
+                document.getElementById('quick-member-chips').innerHTML = state.members.map(m =>
+                    '<button type="button" class="member-chip ' + (m.id === state.currentMemberId ? 'active' : '') + '" onclick="selectCurrentMember(\'' + m.id + '\')">' + escapeHtml(m.name) + '</button>'
+                ).join('');
+                document.getElementById('btn-toggle-alarm').classList.toggle('on', Boolean(state.alarmEnabled));
+
+                const now = new Date();
+                document.getElementById('regular-today-date').textContent = (now.getMonth() + 1) + '/' + now.getDate() + ' (' + WEEKDAY_LABELS[now.getDay()] + ')';
+                const items = getTodayRegularItems(state.activeProfileId);
+                const takenCount = items.filter(i => i.isTaken).length;
+                document.getElementById('regular-today-progress').textContent = items.length ? takenCount + ' / ' + items.length + ' 완료' : '';
+
+                const me = getCurrentMember();
+                const listEl = document.getElementById('regular-today-list');
+                if (items.length === 0) {
+                    listEl.innerHTML = '<div class="empty-box">오늘 예정된 정기 약·주사가 없어요.<br>하단 버튼으로 혈압약, 인슐린 등을 등록해보세요.</div>';
+                } else {
+                    listEl.innerHTML = items.map(it => {
+                        const cls = it.isTaken ? 'taken' : (it.isOverdue ? 'overdue' : '');
+                        const statusText = it.isTaken
+                            ? '✓ ' + formatTimeHM(it.log.takenAt) + ' 복용 완료 · 기록자: ' + escapeHtml(it.log.takenByName || '가족')
+                            : (it.isOverdue ? '⚠️ 예정 시간(' + it.scheduledTime + ') 경과 · 미복용' : '예정 시간 ' + it.scheduledTime);
+
+                        let ccHtml = '';
+                        if (it.isTaken) {
+                            const checks = it.log.crossChecks || [];
+                            const myChecked = checks.some(c => c.memberId === me.id);
+                            const isOther = it.log.takenById && it.log.takenById !== me.id;
+                            const badges = checks.length
+                                ? checks.map(c => '<span class="mini-tag" style="background:var(--peach-bg); color:var(--coral);">✓ ' + escapeHtml(c.memberName) + ' 확인</span>').join('')
+                                : '<span style="font-size:11px; color:var(--text-muted);">아직 가족 크로스체크 없음</span>';
+                            ccHtml = '<div class="cc-area"><div style="display:flex; flex-wrap:wrap; gap:4px;">' + badges + '</div>'
+                                + (isOther || myChecked
+                                    ? '<button type="button" class="cc-btn ' + (myChecked ? 'done' : '') + '" onclick="toggleCrossCheck(\'' + it.logKey + '\')">' + (myChecked ? '✓ 크로스체크 완료' : '크로스체크 확인') + '</button>'
+                                    : '<span style="font-size:11px; color:var(--text-muted);">다른 가족이 확인 가능</span>')
+                                + '</div>';
+                        }
+
+                        return '<div class="reg-card ' + cls + '">'
+                            + '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">'
+                            + '<div style="min-width:0; flex:1;">'
+                            + '<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;"><span>' + (it.med.type === 'injection' ? '💉' : '💊') + '</span><strong>' + escapeHtml(it.med.name) + '</strong><span class="mini-tag">' + it.scheduledTime + '</span></div>'
+                            + (it.med.dosage ? '<div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">' + escapeHtml(it.med.dosage) + '</div>' : '')
+                            + '<div style="font-size:11px; font-weight:700; margin-top:5px; color:' + (it.isTaken ? 'var(--sage-dark)' : (it.isOverdue ? 'var(--temp-mild)' : 'var(--text-muted)')) + ';">' + statusText + '</div>'
+                            + '</div>'
+                            + '<button type="button" class="reg-check-btn ' + (it.isTaken ? 'checked' : '') + '" onclick="toggleRegularMedTaken(\'' + it.med.id + '\',\'' + it.dateStr + '\',\'' + it.scheduledTime + '\')">' + (it.isTaken ? '✓' : '') + '</button>'
+                            + '</div>' + ccHtml + '</div>';
+                    }).join('');
+                }
+
+                const allMeds = state.regularMeds.filter(m => m.profileId === state.activeProfileId);
+                document.getElementById('regular-all-count').textContent = '총 ' + allMeds.length + '개';
+                document.getElementById('regular-all-list').innerHTML = allMeds.map(m => {
+                    const sched = m.scheduleType === 'daily' ? '매일' : (m.scheduleType === 'weekly' ? (m.daysOfWeek || []).map(d => WEEKDAY_LABELS[d]).join('·') : (m.intervalDays || 2) + '일 간격');
+                    return '<div class="card" style="padding:13px 15px; display:flex; align-items:center; justify-content:space-between; gap:8px;">'
+                        + '<div style="min-width:0; flex:1;"><div style="font-size:14px; font-weight:800;">' + (m.type === 'injection' ? '💉 ' : '💊 ') + escapeHtml(m.name) + '</div>'
+                        + '<div style="font-size:11px; color:var(--text-muted); margin-top:2px;">' + sched + ' · ' + (m.times || []).join(', ') + '</div></div>'
+                        + '<div style="display:flex; gap:6px; flex-shrink:0;">'
+                        + '<button type="button" class="select-chip" onclick="downloadMedIcs(\'' + m.id + '\')">📅 알람</button>'
+                        + '<button type="button" class="select-chip" onclick="openRegularMedModal(\'' + m.id + '\')">수정</button>'
+                        + '</div></div>';
+                }).join('');
+                updateRegularPendingBadge();
+            }
+
+            function toggleRegularMedTaken(medId, dateStr, time) {
+                const key = dateStr + '__' + medId + '__' + time;
+                const prev = state.regularLogs[key];
+                const me = getCurrentMember();
+                const now = Date.now();
+                if (prev && prev.taken) {
+                    state.regularLogs[key] = Object.assign({}, prev, { taken: false, updatedAt: now });
+                    showToast('복용 체크를 취소했습니다');
+                } else {
+                    state.regularLogs[key] = { taken: true, takenAt: now, takenById: me.id, takenByName: me.name, crossChecks: [], updatedAt: now };
+                    document.getElementById('inapp-alarm-banner').classList.add('hidden');
+                    showToast(me.name + '님이 복용 완료 체크했어요');
+                }
+                persistState();
+                renderRegularView();
+            }
+
+            function toggleCrossCheck(logKey) {
+                const log = state.regularLogs[logKey];
+                if (!log || !log.taken) return;
+                const me = getCurrentMember();
+                const checks = (log.crossChecks || []).slice();
+                const idx = checks.findIndex(c => c.memberId === me.id);
+                if (idx >= 0) { checks.splice(idx, 1); showToast('크로스체크를 취소했습니다'); }
+                else { checks.push({ memberId: me.id, memberName: me.name, checkedAt: Date.now() }); showToast(me.name + '님이 크로스체크 확인했어요'); }
+                log.crossChecks = checks;
+                log.updatedAt = Date.now();
+                persistState();
+                renderRegularView();
+            }
+
+            function openRegularMedModal(editId) {
+                modalState.editingRegMedId = editId || null;
+                const m = editId ? state.regularMeds.find(x => x.id === editId) : null;
+                document.getElementById('reg-modal-title').textContent = m ? '정기 약·주사 수정' : '정기 약·주사 추가';
+                document.getElementById('reg-name-input').value = m ? m.name : '';
+                document.getElementById('reg-dosage-input').value = m ? (m.dosage || '') : '';
+                document.getElementById('reg-interval-days').value = m ? (m.intervalDays || 2) : 2;
+                document.getElementById('reg-start-date').value = m ? (m.startDate || getTodayDateStr()) : getTodayDateStr();
+                modalState.regDaysOfWeek = m && Array.isArray(m.daysOfWeek) ? m.daysOfWeek.slice() : [1,2,3,4,5];
+                modalState.regTimes = m && Array.isArray(m.times) && m.times.length ? m.times.slice() : ['08:00'];
+                selectRegType(m ? m.type : 'pill');
+                selectRegSchedule(m ? m.scheduleType : 'daily');
+                renderRegWeekdays();
+                renderRegTimesList();
+                document.getElementById('btn-delete-reg').classList.toggle('hidden', !m);
+                document.getElementById('modal-regular-med').classList.remove('hidden');
+            }
+
+            function selectRegType(type) {
+                modalState.regType = type;
+                document.querySelectorAll('.reg-type-btn').forEach(b => b.classList.toggle('active-sage', b.dataset.regType === type));
+            }
+            function selectRegSchedule(s) {
+                modalState.regScheduleType = s;
+                document.querySelectorAll('.reg-sched-btn').forEach(b => b.classList.toggle('active-sage', b.dataset.regSched === s));
+                document.getElementById('reg-weekly-box').classList.toggle('hidden', s !== 'weekly');
+                document.getElementById('reg-interval-box').classList.toggle('hidden', s !== 'interval');
+            }
+            function renderRegWeekdays() {
+                document.getElementById('reg-weekly-box').innerHTML = WEEKDAY_LABELS.map((l, i) =>
+                    '<button type="button" class="select-chip ' + (modalState.regDaysOfWeek.includes(i) ? 'active-sage' : '') + '" style="padding:7px 0; text-align:center;" onclick="toggleRegWeekday(' + i + ')">' + l + '</button>'
+                ).join('');
+            }
+            function toggleRegWeekday(i) {
+                modalState.regDaysOfWeek = modalState.regDaysOfWeek.includes(i) ? modalState.regDaysOfWeek.filter(d => d !== i) : modalState.regDaysOfWeek.concat(i);
+                renderRegWeekdays();
+            }
+            function renderRegTimesList() {
+                document.getElementById('reg-times-list').innerHTML = modalState.regTimes.map(t =>
+                    '<span class="select-chip active-sage" style="display:inline-flex; align-items:center; gap:6px;">' + t + '<button type="button" onclick="removeRegTime(\'' + t + '\')" style="font-weight:900;">×</button></span>'
+                ).join('');
+            }
+            function addRegTime() {
+                const v = document.getElementById('reg-new-time-input').value;
+                if (v && !modalState.regTimes.includes(v)) { modalState.regTimes.push(v); modalState.regTimes.sort(); renderRegTimesList(); }
+            }
+            function removeRegTime(t) {
+                if (modalState.regTimes.length <= 1) return;
+                modalState.regTimes = modalState.regTimes.filter(x => x !== t);
+                renderRegTimesList();
+            }
+            function saveRegularMed() {
+                const name = document.getElementById('reg-name-input').value.trim();
+                if (!name) { showToast('약 또는 주사 이름을 입력해주세요'); return; }
+                const now = Date.now();
+                const obj = {
+                    type: modalState.regType, name, dosage: document.getElementById('reg-dosage-input').value.trim(),
+                    scheduleType: modalState.regScheduleType, daysOfWeek: modalState.regDaysOfWeek.slice(),
+                    intervalDays: Math.max(2, parseInt(document.getElementById('reg-interval-days').value, 10) || 2),
+                    startDate: document.getElementById('reg-start-date').value || getTodayDateStr(),
+                    times: modalState.regTimes.slice().sort(), updatedAt: now
+                };
+                if (modalState.editingRegMedId) {
+                    const m = state.regularMeds.find(x => x.id === modalState.editingRegMedId);
+                    if (m) Object.assign(m, obj);
+                } else {
+                    state.regularMeds.push(Object.assign({ id: 'rmed_' + now, profileId: state.activeProfileId, active: true, createdAt: now }, obj));
+                }
+                persistState();
+                closeModal('modal-regular-med');
+                renderRegularView();
+                showToast('정기 약·주사가 저장되었습니다');
+            }
+            function deleteRegularMed() {
+                const m = state.regularMeds.find(x => x.id === modalState.editingRegMedId);
+                if (!m) return;
+                openConfirmModal('삭제 확인', "'" + m.name + "' 항목을 삭제하시겠습니까?", () => {
+                    state.regularMeds = state.regularMeds.filter(x => x.id !== m.id);
+                    state.deletedRegularMedIds[m.id] = Date.now();
+                    persistState();
+                    closeModal('modal-regular-med');
+                    renderRegularView();
+                    showToast('삭제되었습니다');
+                });
+            }
+            function toggleAlarmSetting() {
+                if (!state.alarmEnabled) {
+                    if ('Notification' in window && Notification.permission === 'default') { try { Notification.requestPermission(); } catch (e) {} }
+                    state.alarmEnabled = true;
+                    showToast('앱 실행 중 복용 알림이 켜졌습니다');
+                } else {
+                    state.alarmEnabled = false;
+                    document.getElementById('inapp-alarm-banner').classList.add('hidden');
+                    showToast('복용 알림이 꺼졌습니다');
+                }
+                persistState();
+                renderRegularView();
+            }
+            function checkRegularMedAlarms() {
+                if (!state.alarmEnabled) return;
+                const nowHHMM = getCurrentTimeHHMM(new Date());
+                getTodayRegularItems(state.activeProfileId).forEach(it => {
+                    if (it.isTaken || it.scheduledTime !== nowHHMM) return;
+                    const k = it.dateStr + '_' + it.med.id + '_' + it.scheduledTime;
+                    if (firedAlarmKeys.has(k)) return;
+                    firedAlarmKeys.add(k);
+                    const banner = document.getElementById('inapp-alarm-banner');
+                    banner.innerHTML = '<div><div style="font-size:13px; font-weight:800;">⏰ ' + escapeHtml(it.med.name) + ' 복용 시간</div><div style="font-size:11px; opacity:0.9;">' + it.scheduledTime + ' 예정</div></div>'
+                        + '<button type="button" onclick="toggleRegularMedTaken(\'' + it.med.id + '\',\'' + it.dateStr + '\',\'' + it.scheduledTime + '\')" style="background:#fff; color:var(--coral); padding:6px 12px; border-radius:99px; font-size:12px; font-weight:800;">복용 체크</button>';
+                    banner.classList.remove('hidden');
+                    if ('Notification' in window && Notification.permission === 'granted') { try { new Notification('[복용 시간] ' + it.med.name); } catch (e) {} }
+                });
+            }
+            function downloadMedIcs(medId) {
+                const med = state.regularMeds.find(m => m.id === medId);
+                if (!med) return;
+                const icsDays = ['SU','MO','TU','WE','TH','FR','SA'];
+                let rrule = 'FREQ=DAILY';
+                if (med.scheduleType === 'weekly' && med.daysOfWeek.length) rrule = 'FREQ=WEEKLY;BYDAY=' + med.daysOfWeek.map(d => icsDays[d]).join(',');
+                else if (med.scheduleType === 'interval') rrule = 'FREQ=DAILY;INTERVAL=' + (med.intervalDays || 2);
+                const baseDate = getTodayDateStr().replace(/-/g, '');
+                const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//FamilyHealth//KR'];
+                (med.times || ['08:00']).forEach((t, i) => {
+                    const [hh, mm] = t.split(':');
+                    lines.push('BEGIN:VEVENT','UID:' + med.id + '_' + i + '@fam','DTSTART:' + baseDate + 'T' + hh + mm + '00','RRULE:' + rrule,'SUMMARY:' + med.name,'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M','END:VALARM','END:VEVENT');
+                });
+                lines.push('END:VCALENDAR');
+                const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a'); a.href = url; a.download = med.name + '_알람.ics';
+                document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+                showToast('캘린더 알람(.ics)이 저장되었습니다');
+            }
+
+            // ============================================================
+            // 12. 가족 공유(FTC2), 진료용 요약, JSON 백업/복원
+            // ============================================================
+            function openFamilyModal() {
+                renderFamilyMemberList();
+                document.getElementById('family-import-input').value = '';
+                document.getElementById('new-member-name').value = '';
+                document.getElementById('modal-family').classList.remove('hidden');
+            }
+            function renderFamilyMemberList() {
+                document.getElementById('family-member-list').innerHTML = state.members.map(m =>
+                    '<span class="member-chip ' + (m.id === state.currentMemberId ? 'active' : '') + '" style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;" onclick="selectCurrentMember(\'' + m.id + '\')">'
+                    + (m.id === state.currentMemberId ? '✓ ' : '') + escapeHtml(m.name)
+                    + (state.members.length > 1 ? '<button type="button" onclick="event.stopPropagation(); removeFamilyMember(\'' + m.id + '\')" style="font-weight:900;">×</button>' : '')
+                    + '</span>'
+                ).join('');
+            }
+            function selectCurrentMember(id) {
+                state.currentMemberId = id;
+                persistState();
+                renderFamilyMemberList();
+                if (currentView === 'home') renderHomeView();
+                else renderRegularView();
+                showToast('현재 기록자: ' + getCurrentMember().name);
+            }
+            function addFamilyMember() {
+                const input = document.getElementById('new-member-name');
+                const name = input.value.trim();
+                if (!name) return;
+                state.members.push({ id: 'mem_' + Date.now(), name, role: 'member', createdAt: Date.now() });
+                input.value = ''; persistState(); renderFamilyMemberList(); renderRegularView();
+            }
+            function removeFamilyMember(id) {
+                if (state.members.length <= 1) return;
+                state.members = state.members.filter(m => m.id !== id);
+                if (state.currentMemberId === id) state.currentMemberId = state.members[0].id;
+                persistState(); renderFamilyMemberList(); renderRegularView();
+            }
+            function encodeB64(str) {
+                const bytes = new TextEncoder().encode(str);
+                let bin = ''; bytes.forEach(b => { bin += String.fromCharCode(b); });
+                return btoa(bin);
+            }
+            function decodeB64(b64) {
+                const bin = atob(b64);
+                const bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                return new TextDecoder().decode(bytes);
+            }
+            function copyFamilyShareCode() {
+                const token = 'FTC2:' + encodeB64(JSON.stringify(state)) + ':END';
+                copyToClipboard(token);
+                showToast('가족 공유 코드(FTC2)가 복사되었습니다');
+            }
+            function importFamilyShareCode() {
+                const raw = document.getElementById('family-import-input').value.trim();
+                if (!raw) return;
+                try {
+                    const m = raw.match(/FTC2:([A-Za-z0-9+/=]+):END/);
+                    const parsed = JSON.parse(m ? decodeB64(m[1]) : raw);
+                    state = mergeStates(state, parsed.data || parsed);
+                    persistState(); closeModal('modal-family'); renderAll();
+                    showToast('가족 기록이 스마트 병합되었습니다');
+                } catch (e) { showToast('올바른 공유 코드가 아닙니다'); }
+            }
+            function copyMedicalSummary() {
+                const p = getActiveProfile();
+                const cutoff = Date.now() - 48 * 3600000;
+                const recs = getProfileRecords().filter(r => r.timestamp >= cutoff).sort((a, b) => a.timestamp - b.timestamp);
+                const lines = ['[보듬(bodeum) 진료용 요약 - ' + p.name + ']', '최근 48시간 기록:'];
+                if (!recs.length) lines.push('- 기록 없음');
+                else recs.forEach(r => {
+                    if (r.type === 'temp') lines.push('- ' + formatTimeHM(r.timestamp) + ' | 체온 ' + Number(r.value).toFixed(1) + '°C (' + getTempGrade(r.value).label + ')');
+                    else lines.push('- ' + formatTimeHM(r.timestamp) + ' | 해열제 ' + (MED_META[r.category] ? MED_META[r.category].name : '') + ' ' + (r.dosage || ''));
+                });
+                copyToClipboard(lines.join('\n'));
+                showToast('진료용 요약이 복사되었습니다');
+            }
+            function openBackupModal() {
+                document.getElementById('backup-stats-box').textContent = '프로필 ' + state.profiles.length + '명 · 열/해열제 ' + state.records.length + '건 · 정기약 ' + state.regularMeds.length + '개';
+                document.getElementById('json-restore-textarea').value = '';
+                document.getElementById('json-file-input').value = '';
+                setRestoreMode(modalState.restoreMode);
+                document.getElementById('modal-backup').classList.remove('hidden');
+            }
+            function setRestoreMode(mode) {
+                modalState.restoreMode = mode;
+                document.getElementById('restore-mode-merge').classList.toggle('active-sage', mode === 'merge');
+                document.getElementById('restore-mode-overwrite').classList.toggle('active-coral', mode === 'overwrite');
+            }
+            function downloadJsonBackup() {
+                const blob = new Blob([JSON.stringify({ app: 'fever_tracker_care', version: 2, data: state }, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a'); a.href = url; a.download = '보듬_bodeum_백업_' + getTodayDateStr() + '.json';
+                document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+                showToast('JSON 백업 파일이 저장되었습니다');
+            }
+            function copyJsonBackup() {
+                copyToClipboard(JSON.stringify({ app: 'fever_tracker_care', version: 2, data: state }, null, 2));
+                showToast('JSON 백업 텍스트가 복사되었습니다');
+            }
+            function handleJsonFileSelect(e) {
+                const f = e.target.files && e.target.files[0];
+                if (!f) return;
+                const reader = new FileReader();
+                reader.onload = ev => { document.getElementById('json-restore-textarea').value = ev.target.result || ''; };
+                reader.readAsText(f, 'utf-8');
+            }
+            function importJsonData() {
+                const raw = document.getElementById('json-restore-textarea').value.trim();
+                if (!raw) return;
+                try {
+                    const parsed = JSON.parse(raw);
+                    const inc = normalizeState(parsed.data || parsed);
+                    state = modalState.restoreMode === 'overwrite' ? inc : mergeStates(state, inc);
+                    applyDarkMode(); persistState(); closeModal('modal-backup'); renderAll();
+                    showToast('데이터 복원이 완료되었습니다');
+                } catch (e) { showToast('올바른 JSON 형식이 아닙니다'); }
+            }
+
+            // 전역 함수 연결
+            Object.assign(window, {
+                toggleDarkMode, copyMedicalSummary, openFamilyModal, openBackupModal,
+                handlePwaInstallClick,
+                navigateToHome, openMemberDetail, toggleDetailQuickSwitch,
+                openInviteModal, shareFamilyInvite,
+                regenerateFamilyCode, copyFamilyInviteBundle, toggleHomeJoinPanel, importFamilyFromHome,
+                toggleHomeAddCaregiver, addCaregiverFromHome,
+                selectProfile, openProfileModal, selectProfileAge, selectProfileAvatar, saveProfile, deleteCurrentEditingProfile,
+                switchMainTab, showChartDetail,
+                openTempModal, setTempValue, adjustTemp, toggleSymptom, setModalTimeOffset, saveTempRecord,
+                openMedModal, selectMedCategory, saveMedRecord,
+                deleteRecordWithSwipe, undoLastDelete,
+                openRegularMedModal, selectRegType, selectRegSchedule, toggleRegWeekday, addRegTime, removeRegTime, saveRegularMed, deleteRegularMed,
+                toggleRegularMedTaken, toggleCrossCheck, toggleAlarmSetting, downloadMedIcs,
+                selectCurrentMember, addFamilyMember, removeFamilyMember, copyFamilyShareCode, importFamilyShareCode,
+                setRestoreMode, downloadJsonBackup, copyJsonBackup, handleJsonFileSelect, importJsonData,
+                closeModal
+            });
+
+            // 초기화
+            initPwaSupport();
+            loadState();
+            applyDarkMode();
+            renderAll();
+
+            // 스와이프 바깥 탭 자동 닫힘
+            document.addEventListener('pointerdown', e => {
+                if (!openSwipeId || e.target.closest('#wrap-' + openSwipeId)) return;
+                const prev = document.querySelector('.swipe-row[data-rec-id="' + openSwipeId + '"]');
+                if (prev) prev.style.transform = 'translateX(0px)';
+                openSwipeId = null;
+            });
+
+            // 1초마다 교차복용 카운트다운 갱신, 30초마다 알람/상대시간 갱신
+            setInterval(() => {
+                if (currentView === 'detail' && state.activeMainTab === 'fever') renderCrossDosingCard();
+            }, 1000);
+            setInterval(() => {
+                if (currentView === 'home') {
+                    renderHomeView();
+                } else {
+                    renderHeroTempCard();
+                    if (!openSwipeId && !isSwiping) renderTimeline();
+                    if (state.activeMainTab === 'regular') renderRegularView();
+                    else updateRegularPendingBadge();
+                }
+                checkRegularMedAlarms();
+            }, 30000);
+        })();
+    </script>
+</body>
+</html>
+```
